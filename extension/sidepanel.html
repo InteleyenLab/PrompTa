@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Prompta Copilot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <a href="#" class="brand" id="brandHome">
+      <div class="brand-icon">P</div>
+      <span>Prompta</span>
+      <span class="brand-badge">SidePanel</span>
+    </a>
+    <div class="topbar-actions">
+      <span class="shortcut-pill" title="Atajo para abrir/cerrar">Alt+P</span>
+      <button class="icon-btn" id="openConfigBtn" type="button" title="Configurar API de IA">⚙️</button>
+    </div>
+  </header>
+
+  <main class="panel-container">
+    <!-- Vista 1: Inicio / Solicitud -->
+    <section id="start">
+      <!-- Selector de Plantillas -->
+      <div class="template-card">
+        <div class="template-card-head">
+          <span class="template-card-title">📋 Mis Plantillas</span>
+          <button class="template-clear-btn hidden" id="deleteTemplateBtn" type="button" title="Eliminar plantilla">✕ Eliminar</button>
+        </div>
+        <select id="templateSelect" class="template-select" aria-label="Cargar mi plantilla">
+          <option value="">-- Cargar plantilla: [Tienda / Tesis / YouTube] --</option>
+        </select>
+        <div id="templateBanner" class="template-active-banner hidden">
+          <span id="templateBannerText">Plantilla activa</span>
+          <button id="clearTemplateBtn" class="template-clear-btn" type="button">Quitar</button>
+        </div>
+      </div>
+
+      <!-- Campo de solicitud -->
+      <div class="field">
+        <label class="label" for="idea">Tu idea o solicitud rápida</label>
+        <textarea id="idea" placeholder="Ej: Redacta un caption para Instagram sobre ofertas de verano..."></textarea>
+      </div>
+
+      <!-- Enfoque -->
+      <div class="field">
+        <span class="label">Enfoque</span>
+        <div class="chips">
+          <button class="chip selected" data-category="auto" type="button">Automático</button>
+          <button class="chip" data-category="writing" type="button">Redacción</button>
+          <button class="chip" data-category="work" type="button">Trabajo</button>
+          <button class="chip" data-category="learning" type="button">Estudio</button>
+          <button class="chip" data-category="images" type="button">Imágenes</button>
+        </div>
+      </div>
+
+      <!-- Modalidad -->
+      <div class="field">
+        <span class="label">Modalidad</span>
+        <div class="modes-grid">
+          <button class="mode-btn selected" data-level="basic" type="button">
+            <b>Básico</b>
+            <small>Directo</small>
+          </button>
+          <button class="mode-btn" data-level="guided" type="button">
+            <b>Guiado</b>
+            <small>3-4 preguntas</small>
+          </button>
+          <button class="mode-btn" data-level="advanced" type="button">
+            <b>Avanzado</b>
+            <small>Profundo</small>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="startBtn" type="button">
+        <span>⚡ Generar prompt estructurado</span>
+      </button>
+      <div id="startStatus" class="status-msg" role="status"></div>
+    </section>
+
+    <!-- Vista 2: Preguntas de Aclaración (Chat Guiado) -->
+    <section id="chat" class="hidden">
+      <div class="flowhead">
+        <button class="back-link" id="backStart" type="button">← Volver</button>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="progress-pill" id="progress">Pregunta 1 de 3</span>
+          <button class="back-link" id="jumpToResultBtn" type="button" style="color:var(--accent);font-weight:700">Saltar →</button>
+        </div>
+      </div>
+
+      <div id="questionWrap">
+        <p class="hint" id="rawSummary" style="font-weight:600;margin-bottom:8px"></p>
+        <h2 class="question-title" id="questionText"></h2>
+        <textarea id="answer" placeholder="Escribe tu respuesta..."></textarea>
+
+        <div class="chat-actions">
+          <button class="btn-primary" id="answerBtn" type="button">Continuar</button>
+          <button class="btn-secondary btn-finish-with" id="finishWithCurrentBtn" type="button">
+            Generar con lo que tengo ⚡
+          </button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <button class="btn-secondary" id="dontKnowBtn" type="button">No sé</button>
+            <button class="btn-secondary" id="skipBtn" type="button">Omitir</button>
+          </div>
+        </div>
+      </div>
+      <div id="chatStatus" class="status-msg" role="status"></div>
+    </section>
+
+    <!-- Vista 3: Resultado del Prompt y Auto-Inyección -->
+    <section id="result" class="hidden">
+      <div class="flowhead">
+        <button class="back-link" id="backResult" type="button">← Volver</button>
+        <span class="progress-pill" id="resultBadge">6 bloques</span>
+      </div>
+
+      <div id="savingsTag" class="savings-tag">⚡ Ahorras ~3 preguntas de aclaración</div>
+
+      <!-- BOTÓN ESTRELLA: AUTO-INYECTAR DIRECTO EN EL CHAT -->
+      <div class="inject-hero-box">
+        <button class="btn-inject" id="injectBtn" type="button">
+          <span>⚡ INYECTAR EN EL CHAT</span>
+        </button>
+        <p class="inject-hint" id="injectHint">Inserta el prompt en ChatGPT, Claude, Gemini o cualquier chat activo sin copiar ni pegar.</p>
+      </div>
+
+      <!-- Bloques editables -->
+      <div id="promptBlocks" class="prompt-blocks"></div>
+
+      <!-- Acciones de barra -->
+      <div class="result-actions">
+        <button class="btn-secondary" id="copyBtn" type="button">📋 Copiar</button>
+        <button class="btn-secondary" id="saveTemplateBtn" type="button">⭐ Plantilla</button>
+        <button class="btn-secondary" id="refineToggle" type="button">✏️ Ajustar</button>
+        <button class="btn-secondary" id="newBtn" type="button">➕ Nuevo</button>
+      </div>
+
+      <div id="resultStatus" class="status-msg" role="status"></div>
+
+      <!-- Panel para guardar plantilla -->
+      <div id="saveTemplatePanel" class="template-card hidden">
+        <span class="label">Guardar como plantilla local</span>
+        <input type="text" id="templateNameInput" placeholder="Nombre (ej: Tienda de Ropa, Tesis...)" style="width:100%;padding:7px 10px;border:1px solid var(--line-2);border-radius:6px;margin:6px 0 10px;box-sizing:border-box">
+        <div style="display:flex;gap:6px">
+          <button class="btn-primary" id="confirmSaveTemplateBtn" type="button" style="padding:7px;font-size:12px">Guardar</button>
+          <button class="btn-secondary" id="cancelSaveTemplateBtn" type="button" style="padding:7px;font-size:12px">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Panel para refinamiento -->
+      <div id="refinePanel" class="template-card hidden">
+        <span class="label">¿Qué quieres ajustar?</span>
+        <textarea id="refineInput" placeholder="Ej: Hazlo más breve, añade tono formal..." style="min-height:50px"></textarea>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <button class="btn-primary" id="applyRefine" type="button" style="padding:7px;font-size:12px">Aplicar</button>
+          <button class="btn-secondary" id="cancelRefine" type="button" style="padding:7px;font-size:12px">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Vista Comparativa Plegable -->
+      <details style="margin-top:10px;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px">
+        <summary style="cursor:pointer;font-weight:700;color:var(--accent-deep)">⚖️ Ver Antes vs Después</summary>
+        <div style="margin-top:8px">
+          <b style="color:var(--muted);font-size:11px">ANTES (ORIGINAL):</b>
+          <div id="compareOriginalText" style="padding:6px;background:var(--paper);border-radius:6px;margin:4px 0 8px;white-space:pre-wrap;font-size:11.5px"></div>
+          <b style="color:var(--accent);font-size:11px">DESPUÉS (ESTRUCTURADO):</b>
+          <div id="compareStructuredText" style="padding:6px;background:var(--paper);border-radius:6px;margin-top:4px;white-space:pre-wrap;font-size:11.5px"></div>
+        </div>
+      </details>
+
+      <!-- Abrir pestaña rápida si no está en ella -->
+      <div class="quick-ai-links">
+        <div class="quick-ai-head">O abrir pestaña nueva</div>
+        <div class="quick-ai-grid">
+          <a href="https://chatgpt.com" target="_blank" class="ai-tab-btn" id="openChatGptBtn">🤖 ChatGPT ↗</a>
+          <a href="https://claude.ai" target="_blank" class="ai-tab-btn" id="openClaudeBtn">🧠 Claude ↗</a>
+          <a href="https://chat.deepseek.com" target="_blank" class="ai-tab-btn" id="openDeepSeekBtn">🐋 DeepSeek ↗</a>
+          <a href="https://gemini.google.com" target="_blank" class="ai-tab-btn" id="openGeminiBtn">✨ Gemini ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Configuración API -->
+  <div id="configModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">⚙️ Configuración de API</h3>
+        <button class="modal-close" id="closeConfigBtn" type="button">✕</button>
+      </div>
+      <p class="hint">Opcional: Si configuras tu API Key de Groq o DeepSeek, Prompta usará IA remota. Si la dejas vacía, se usará el motor determinista local (coste cero y privado).</p>
+
+      <div class="field">
+        <label class="label" for="cfgProvider">Proveedor</label>
+        <select id="cfgProvider" class="template-select">
+          <option value="groq">Groq (Recomendado - Ultra rápido)</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="deepseek">DeepSeek</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label" for="cfgApiKey">API Key</label>
+        <input type="password" id="cfgApiKey" placeholder="gsk_... o sk-..." style="width:100%;padding:8px 10px;border:1px solid var(--line-2);border-radius:6px;box-sizing:border-box">
+      </div>
+
+      <div class="field">
+        <label class="label" for="cfgModel">Modelo</label>
+        <input type="text" id="cfgModel" placeholder="qwen/qwen3.8-27b o llama..." style="width:100%;padding:8px 10px;border:1px solid var(--line-2);border-radius:6px;box-sizing:border-box">
+      </div>
+
+      <div style="display:flex;gap:6px;margin-top:14px">
+        <button class="btn-primary" id="saveConfigBtn" type="button">Guardar cambios</button>
+      </div>
+      <div id="configStatus" class="status-msg"></div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

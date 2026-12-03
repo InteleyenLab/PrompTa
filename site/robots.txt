@@ -1,0 +1,29 @@
+# robots.txt — Prompta
+# Se permite la lectura completa del sitio, incluidos los rastreadores de
+# motores de respuesta con IA que citan la fuente. Los rastreadores que solo
+# entrenan modelos quedan cubiertos por la regla comodín: si el titular decide
+# excluirlos, se añaden aquí de forma explícita.
+#
+# La línea Sitemap la escribe tools/seo_publish.py --domain <origen> al publicar,
+# porque necesita la URL absoluta del dominio.
+
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /

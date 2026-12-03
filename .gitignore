@@ -1,0 +1,14 @@
+# Secretos y configuración local
+site/api/secrets.php
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/

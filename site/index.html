@@ -1,0 +1,2983 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Prompta — Generador de prompts en español</title>
+<meta name="description" content="Escribe tu solicitud en español y conviértela en un prompt editable de seis bloques: rol, tarea, contexto, tono, formato y límites. Sin registro.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#6848d8">
+<link rel="canonical" href="./">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prompta">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Prompta — Generador de prompts en español">
+<meta property="og:description" content="Convierte tu solicitud en un prompt editable de seis bloques: rol, tarea, contexto, tono, formato y límites.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prompta: de una solicitud escrita a un prompt de seis bloques">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prompta — Generador de prompts en español">
+<meta name="twitter:description" content="Convierte tu solicitud en un prompt editable de seis bloques: rol, tarea, contexto, tono, formato y límites.">
+<meta name="twitter:image" content="og.png">
+<meta name="twitter:image:alt" content="Prompta: de una solicitud escrita a un prompt de seis bloques">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='34' fill='%236848d8'/%3E%3Cpath d='M28 30 54 60 28 90' stroke='%23fff' stroke-width='13' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M70 90h20' stroke='%23fff' stroke-width='13' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"#website","url":"/","name":"Prompta","inLanguage":"es","description":"Generador de prompts en español que organiza una solicitud escrita en una estructura editable de hasta seis bloques.","publisher":{"@id":"#organization"}},
+{"@type":"Organization","@id":"#organization","url":"/","name":"Prompta","description":"Titular del sitio Prompta, herramienta web que estructura solicitudes en español en prompts editables.","email":"creativenexusentertainment@gmail.com","logo":{"@type":"ImageObject","url":"logo-512.png","width":512,"height":512},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"creativenexusentertainment@gmail.com","availableLanguage":["es"]}},
+{"@type":"WebApplication","@id":"#webapp","name":"Prompta","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Generador de prompts","operatingSystem":"Web","browserRequirements":"Requiere JavaScript","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Herramienta que organiza una solicitud escrita en español en un prompt editable de hasta seis bloques: rol, tarea, contexto, tono, formato y límites.","featureList":["Estructura en seis bloques","Modalidades Básico, Guiado y Avanzado","Edición de cada bloque","Copia del prompt completo","No requiere cuenta ni registro"],"publisher":{"@id":"#organization"},"isPartOf":{"@id":"#website"}}
+]}
+</script>
+<style>
+:root{
+  --ink:#20213a;--ink-soft:#3d3f57;--muted:#5b5f76;--line:#e7e4f0;--line-2:#d5d1e2;
+  --paper:#fff;--wash:#f7f6fb;--surface:#fbfaff;
+  --accent:#6848d8;--accent-deep:#4c2fa8;--accent-wash:#f1ecfd;--accent-line:#d8cdf8;
+  --green:#1c6b45;--red:#a02c3c;
+  --r-lg:20px;--r-md:13px;
+  --shadow:0 26px 60px -34px rgba(32,33,58,.40);
+  --micro:11.5px;--small:13px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--wash);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{flex:1 0 auto}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--accent-deep)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.hidden{display:none!important}
+.page{max-width:1080px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--accent-deep);padding:10px 16px;border-radius:0 0 10px 0;font-weight:700;z-index:100}
+.skip:focus{left:0}
+body:not([data-view="start"]) .homeonly{display:none}
+body:not([data-view="start"]) .page{padding-top:22px}
+
+/* Cabecera */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.bar{max-width:1080px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brandlogo{display:block;height:34px;width:124px}
+.footer .brandlogo{height:30px;width:109px}
+.topnav{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:600}
+.topnav a{color:var(--muted);text-decoration:none;padding:3px 0}
+.topnav a:hover{color:var(--ink)}
+.topnav .topcta{color:var(--accent-deep);border:1px solid var(--accent-line);background:var(--accent-wash);border-radius:999px;padding:8px 16px;font-weight:700}
+.topnav .topcta:hover{background:#e7e0fb;color:var(--accent-deep)}
+
+/* Portada */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:54px 0 40px}
+.eyebrow{display:block;font-size:var(--micro);letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--accent-deep);margin:0 0 14px}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.04;letter-spacing:-.042em;font-weight:790;margin:0 0 18px;max-width:16ch}
+.lede{font-size:17px;line-height:1.6;color:var(--muted);max-width:52ch}
+.fineprint{margin-top:14px;padding-left:12px;border-left:2px solid var(--accent-line);font-size:13px;color:var(--ink-soft);max-width:46ch}
+.heroactions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.heroart{max-width:500px;margin-left:auto;width:100%}
+.heroart svg{display:block;width:100%;height:auto}
+
+/* Botones */
+.primary{display:inline-block;border:0;background:var(--accent);color:#fff;border-radius:11px;padding:13px 24px;font-weight:720;font-size:14.5px;text-decoration:none;box-shadow:0 10px 22px -12px rgba(104,72,216,.85);white-space:nowrap;line-height:1.2}
+.primary:hover{background:var(--accent-deep)}
+.primary:disabled{opacity:.55;cursor:wait}
+.ghost{display:inline-block;border:1px solid var(--line-2);background:#fff;color:var(--ink-soft);border-radius:11px;padding:12px 20px;font-weight:680;font-size:14px;text-decoration:none;line-height:1.2}
+.ghost:hover{border-color:var(--accent-line);color:var(--accent-deep)}
+.secondary{border:1px solid var(--line-2);background:#fff;color:var(--ink-soft);border-radius:10px;padding:10px 15px;font-weight:680;font-size:13px}
+.secondary:hover{border-color:var(--accent-line);color:var(--accent-deep)}
+
+/* Panel */
+.appwrap{max-width:880px;margin:0 auto}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:28px 30px 30px;scroll-margin-top:80px}
+.panelhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.panelhead h2{font-size:21px;letter-spacing:-.028em;font-weight:770;margin:0 0 3px}
+.panelsub{font-size:13px;color:var(--muted)}
+.panelnote{font-size:var(--micro);letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted);white-space:nowrap;padding-top:4px}
+
+.field{margin:0 0 22px}
+.field:last-of-type{margin-bottom:0}
+.label{display:block;font-weight:720;font-size:14px;letter-spacing:-.01em;margin:0 0 4px}
+.hint{display:block;color:var(--muted);font-size:var(--small);margin:0 0 9px;max-width:62ch}
+textarea{width:100%;border:1px solid var(--line-2);border-radius:var(--r-md);background:#fff;color:var(--ink);padding:12px 14px;outline:none;resize:vertical;min-height:138px;line-height:1.55}
+textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(104,72,216,.15)}
+textarea::placeholder{color:#83879e}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:650;line-height:1.2;min-height:37px}
+.chip:hover{border-color:var(--accent-line);color:var(--accent-deep)}
+.chip.selected{border-color:var(--accent);background:var(--accent-wash);color:var(--accent-deep);box-shadow:inset 0 0 0 1px rgba(104,72,216,.35)}
+
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.mode{border:1px solid var(--line);background:#fff;text-align:left;border-radius:var(--r-md);padding:14px 15px;color:var(--ink);min-height:92px}
+.mode:hover{border-color:var(--accent-line)}
+.mode.selected{border-color:var(--accent);background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent)}
+.mode b{display:block;font-size:14px;font-weight:740;margin-bottom:4px}
+.mode small{display:block;font-size:12.5px;line-height:1.45;color:var(--muted)}
+
+.submit{display:flex;align-items:center;justify-content:space-between;gap:26px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.privacy{font-size:12.5px;line-height:1.55;color:var(--muted);max-width:54ch}
+.privacy strong{color:var(--ink-soft);font-weight:720}
+.status{font-size:var(--small);min-height:19px;margin-top:11px;color:var(--muted)}
+.status.error{color:var(--red)}
+.status.ok{color:var(--green)}
+
+/* Aclaraciones */
+.flowhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.back{border:0;background:transparent;color:var(--accent-deep);font-size:13px;font-weight:700;padding:4px 0}
+.back:hover{text-decoration:underline}
+.progress{font-size:var(--micro);font-weight:720;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-wash);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.rawblock{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 13px;margin:0 0 18px}
+.rawlabel{display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:750;color:var(--muted);margin-bottom:4px}
+.rawtext{font-size:12.5px;line-height:1.55;color:var(--ink-soft);white-space:pre-wrap;max-height:78px;overflow:auto}
+.kicker{font-size:var(--micro);letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--accent-deep);margin:0 0 6px}
+.question{font-size:21px;line-height:1.28;letter-spacing:-.025em;font-weight:720;margin:0 0 15px;max-width:52ch}
+.answer{min-height:98px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+
+/* Resultado */
+.resulttitle{font-size:22px;letter-spacing:-.032em;font-weight:770;margin:0 0 5px}
+.resultdesc{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:64ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.metaitem{font-size:var(--micro);font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+.promptblocks{display:flex;flex-direction:column;gap:10px;counter-reset:block}
+.pblock{border:1px solid var(--line);border-radius:var(--r-md);background:#fdfcff;padding:12px 14px 10px;transition:border-color .12s,box-shadow .12s,background .12s}
+.pblock:hover{border-color:var(--accent-line)}
+.pblock:focus-within{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(104,72,216,.12)}
+.pblockhead{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
+.pblockhead::before{counter-increment:block;content:counter(block,decimal-leading-zero);font-size:11px;letter-spacing:.02em;color:var(--accent);background:var(--accent-wash);border-radius:4px;padding:1px 5px}
+.pblockbody{display:block;width:100%;border:0;background:transparent;padding:0;color:var(--ink);font:14px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;resize:none;overflow:hidden;min-height:44px}
+.pblockbody:focus{outline:none;box-shadow:none}
+.original{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);padding:10px 13px;margin:14px 0 0;font-size:12.5px;color:var(--ink-soft)}
+.original summary{cursor:pointer;font-weight:700;color:var(--accent-deep)}
+.original p{margin:8px 0 0;white-space:pre-wrap;max-height:150px;overflow:auto;font-size:12.5px}
+.small{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:12px}
+.refine{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.refine textarea{min-height:78px}
+.errorbox{background:#fdf2f3;border:1px solid #f0ccd1;color:#7f2532;border-radius:var(--r-md);padding:11px 13px;font-size:12.5px;margin:0 0 14px}
+
+/* Secciones */
+.band{margin-top:56px;padding:52px 0;border-top:1px solid var(--line)}
+.bandhead{max-width:680px;margin:0 0 28px}
+.bandhead .eyebrow{margin-bottom:10px}
+.band h2{font-size:clamp(22px,2.4vw,27px);line-height:1.18;letter-spacing:-.032em;font-weight:770;margin:0 0 8px}
+.bandhead p{color:var(--muted);font-size:15px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.stepicon{display:block;width:48px;height:48px;margin-bottom:14px}
+.stepicon svg{display:block;width:100%;height:100%}
+.stepnum{display:block;font-size:var(--micro);font-weight:800;letter-spacing:.11em;color:var(--accent)}
+.step h3{font-size:15px;font-weight:730;margin:8px 0 6px}
+.step p{font-size:13px;line-height:1.58;color:var(--muted)}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bi{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:18px 18px 16px}
+.binum{display:block;font-size:var(--micro);font-weight:800;letter-spacing:.1em;color:var(--accent)}
+.bi h3{font-size:14.5px;font-weight:730;margin:7px 0 5px}
+.bi p{font-size:13px;line-height:1.58;color:var(--muted)}
+.cta{margin:56px 0 8px}
+.ctacard{background:linear-gradient(140deg,#f4f0ff,#faf8ff 60%,#f1ecfd);border:1px solid var(--accent-line);border-radius:24px;padding:40px 32px;text-align:center}
+.ctacard h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.034em;font-weight:780;margin:0 0 8px}
+.ctacard p{color:var(--muted);font-size:14.5px;margin:0 auto 22px;max-width:52ch}
+
+/* Pie */
+.footer{background:var(--ink);color:#c3c1d2;margin-top:56px;padding:44px 0 30px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.6fr .8fr .8fr;gap:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer .brand{color:#fff}
+.fbrand p{margin-top:12px;max-width:38ch;color:#a9a7bd;line-height:1.6}
+.fhead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#8e8ca6;margin:0 0 10px}
+.fcol a{display:block;color:#c3c1d2;text-decoration:none;padding:3px 0}
+.fcol a:hover{color:#fff;text-decoration:underline}
+.fbottom{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-top:22px}
+.fbottom a{color:#c3c1d2;text-decoration:none}
+.fbottom a:hover{color:#fff}
+.fnotice{padding-top:22px;color:#a9a7bd;max-width:74ch;line-height:1.6}
+
+/* Páginas legales */
+.doc{max-width:840px;padding:40px 24px 56px}
+.docback{display:inline-block;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:22px}
+.docback:hover{text-decoration:underline}
+.doc article{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:40px 44px 44px}
+.doc .doctitle:focus,.doc .doctitle:focus-visible{outline:none}
+.doc .doctitle{font-size:clamp(27px,3.4vw,34px);line-height:1.12;letter-spacing:-.035em;font-weight:780;margin:0 0 10px}
+.docmeta{font-size:12.5px;color:var(--muted);margin:0 0 30px}
+.doc .docsec{font-size:17.5px;letter-spacing:-.02em;font-weight:730;margin:30px 0 8px}
+.doc p{font-size:14.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 12px;max-width:68ch}
+.doc ul{margin:0 0 14px;padding-left:20px;list-style:disc}
+.doc li{font-size:14.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 7px;max-width:66ch}
+.doc a{font-weight:600}
+.doc .box{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;margin:18px 0}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;gap:32px;padding:40px 0 32px}
+  .hero h1{max-width:20ch}
+  .heroart{max-width:420px;margin:0 auto}
+  .steps{grid-template-columns:1fr}
+  .step{display:grid;grid-template-columns:48px 1fr;gap:4px 16px;align-items:start}
+  .stepicon{grid-row:span 3;margin-bottom:0}
+  .blocks{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr;gap:26px}
+  .fbrand{grid-column:1/-1}
+}
+@media(max-width:820px){
+  .page{padding:0 18px}
+  .bar{padding:11px 18px}
+  .doc{padding:28px 18px 44px}
+  .doc article{padding:26px 22px 30px}
+  .topnav{gap:14px}
+  .topnav .navlink{display:none}
+  .panel{padding:20px}
+  .panelhead{flex-direction:column;gap:6px}
+  .panelnote{display:none}
+  .flowhead{flex-direction:column;align-items:flex-start;gap:8px}
+  .modes{grid-template-columns:1fr}
+  .mode{min-height:0;padding:12px 13px}
+  .submit{flex-direction:column;align-items:stretch;gap:14px}
+  .submit .primary{width:100%;text-align:center}
+  .actions>*{flex:1 1 auto}
+  .actions .primary{flex-basis:100%}
+  .band{margin-top:40px;padding:38px 0}
+  .ctacard{padding:32px 20px}
+}
+@media(max-width:600px){
+  .blocks{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .heroart{max-width:320px}
+  .heroactions .primary,.heroactions .ghost{width:100%;text-align:center}
+  .fbottom{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* --- Modal y Configuración de API --- */
+.config-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;border:1px solid var(--line-2);background:#fff;font-size:var(--small);font-weight:600;color:var(--ink);cursor:pointer;transition:all .18s ease;line-height:1.2}
+.config-pill:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-wash)}
+.config-pill.active{border-color:var(--green);color:var(--green);background:#f2faf5}
+.config-pill.missing{border-color:#e0a030;color:#925d00;background:#fffaf0}
+.modal-backdrop{position:fixed;inset:0;background:rgba(32,33,58,.55);backdrop-filter:blur(3px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;opacity:1;transition:opacity .2s ease}
+.modal-backdrop.hidden{display:none;opacity:0}
+.modal-card{background:#fff;border-radius:var(--r-lg);box-shadow:0 30px 70px -20px rgba(32,33,58,.5);max-width:520px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid var(--line);padding:26px 28px;position:relative}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.modal-title{font-size:18px;font-weight:700;color:var(--ink);margin:0}
+.modal-close{background:none;border:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 8px;border-radius:8px}
+.modal-close:hover{background:var(--wash);color:var(--ink)}
+.modal-desc{font-size:var(--small);color:var(--muted);line-height:1.5;margin-bottom:16px}
+.field-group{margin-bottom:15px}
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:5px}
+.field-input,.field-select{width:100%;padding:10px 13px;border:1px solid var(--line-2);border-radius:var(--r-md);font:inherit;font-size:14px;background:#fff;color:var(--ink);box-sizing:border-box}
+.field-input:focus,.field-select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(104,72,216,.15)}
+.input-with-toggle{display:flex;gap:8px}
+.input-with-toggle .field-input{flex:1}
+.ghost-toggle{background:var(--wash);border:1px solid var(--line-2);border-radius:var(--r-md);padding:0 14px;font-size:13px;color:var(--ink-soft);font-weight:500;cursor:pointer}
+.ghost-toggle:hover{background:var(--line)}
+.field-helper{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.field-helper a{color:var(--accent);text-decoration:none}
+.field-helper a:hover{text-decoration:underline}
+.modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:20px}
+.status.working{color:var(--accent-deep);font-weight:500}
+.hero-trust-badge{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 16px;background:rgba(104,72,216,.08);border:1px solid rgba(104,72,216,.22);border-radius:12px;font-size:13px;color:var(--ink-soft);line-height:1.4}
+.hero-trust-badge strong{color:var(--accent-deep)}
+.trust-shield{font-size:16px;flex-shrink:0}
+.footer-trust-banner{margin:24px 0 14px;padding:14px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#e2dff3;font-size:13px;line-height:1.5}
+.ftrust-pill{display:flex;align-items:center;gap:10px}
+.ftrust-icon{font-size:18px;flex-shrink:0}
+.ftrust-pill strong{color:#fff}
+.action-finish-now{color:var(--accent-deep);background:var(--accent-wash);border:1px solid var(--accent-line);font-weight:600;padding:12px 18px;border-radius:11px;cursor:pointer;transition:all .18s ease}
+.action-finish-now:hover{background:#e7e0fb;color:var(--accent-deep)}
+.savings-estimate{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 10px;background:#eefbf3;color:#18683f;border:1px solid #c7ecd5;border-radius:99px;font-size:11.5px;font-weight:600}
+.flowhead-right{display:flex;align-items:center;gap:12px}
+.jump-to-blocks{background:var(--paper);border:1px solid var(--line-2);border-radius:99px;padding:5px 14px;font-size:12.5px;font-weight:600;color:var(--accent-deep);cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center;gap:4px}
+.jump-to-blocks:hover{background:var(--accent-wash);border-color:var(--accent-line);color:var(--accent-deep)}
+.compare-view{margin:24px 0 16px;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-md);overflow:hidden;box-shadow:0 4px 18px rgba(32,33,58,.04);transition:all .2s ease}
+.compare-summary{padding:13px 18px;background:var(--wash);cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px;user-select:none}
+.compare-summary:hover{background:#f0edf8}
+.compare-title{font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.compare-tag{font-size:11.5px;padding:3px 10px;background:var(--accent-wash);color:var(--accent-deep);border-radius:99px;font-weight:600}
+.compare-body{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.compare-col{padding:16px 18px;background:#fff}
+.before-col{background:#faf9fc}
+.after-col{background:#fff}
+.compare-col-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.compare-badge{font-size:10.5px;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:6px;letter-spacing:.4px}
+.before-badge{background:#e7e4f0;color:var(--muted)}
+.after-badge{background:var(--accent);color:#fff}
+.compare-subtitle{font-size:12px;color:var(--muted);font-weight:500}
+.compare-text{font-size:13px;line-height:1.6;color:var(--ink-soft);white-space:pre-wrap;max-height:280px;overflow-y:auto;padding-right:4px}
+@media (max-width: 680px){
+  .compare-body{grid-template-columns:1fr}
+}
+
+/* --- Mis Plantillas (LocalStorage) --- */
+.template-field{background:linear-gradient(135deg,#fbf9ff,#f6f3fe);border:1px solid var(--accent-line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 20px}
+.template-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.template-title-wrap{display:flex;align-items:center;gap:8px}
+.template-pill{font-size:10.5px;font-weight:750;letter-spacing:.05em;color:var(--accent);background:var(--accent-wash);border-radius:4px;padding:2px 6px;text-transform:uppercase}
+.template-del-btn{border:0;background:transparent;color:var(--red);font-size:12px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:4px}
+.template-del-btn:hover{background:#feecee}
+.template-select-wrap{position:relative;margin:8px 0 6px}
+.template-select{width:100%;border:1px solid var(--accent-line);background:#fff;color:var(--ink);border-radius:var(--r-md);padding:10px 12px;font:500 13.5px/1.4 Inter,system-ui,sans-serif;outline:none;cursor:pointer}
+.template-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(104,72,216,.15)}
+.template-banner{display:flex;align-items:center;gap:8px;background:var(--accent-wash);border:1px solid rgba(104,72,216,.25);border-radius:8px;padding:8px 12px;margin-top:9px;font-size:12.5px;color:var(--accent-deep)}
+.template-banner-icon{font-size:14px}
+.template-banner-text{flex:1;font-weight:600}
+.template-banner-clear{border:0;background:transparent;color:var(--accent-deep);font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.template-save-row{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.template-name-input{width:100%;border:1px solid var(--line-2);border-radius:var(--r-md);background:#fff;padding:9px 13px;font:500 14px Inter,system-ui,sans-serif;color:var(--ink);outline:none;box-sizing:border-box}
+.template-name-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(104,72,216,.15)}
+.btn-finish-with-current{background:linear-gradient(135deg,#f4f0ff,#f9f7ff);border:1px solid var(--accent-line);color:var(--accent-deep);font-weight:700}
+.btn-finish-with-current:hover{background:var(--accent-wash);border-color:var(--accent)}
+.btn-save-template{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+
+/* --- Abrir directamente en IA --- */
+.open-in-ai{background:linear-gradient(135deg,#f8f6fe,#fdfcff);border:1px solid var(--accent-line);border-radius:var(--r-md);padding:16px 18px;margin:16px 0;box-shadow:0 4px 16px rgba(104,72,216,.08);animation:fadeInUp .22s ease-out}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.open-in-ai-header{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);margin-bottom:12px}
+.open-in-ai-icon{font-size:16px}
+.open-in-ai-title strong{color:var(--accent-deep)}
+.open-in-ai-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.ai-launch-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:700;text-decoration:none;transition:all .18s ease;cursor:pointer}
+.btn-chatgpt{background:#f0fbf6;border:1px solid #a3e0ca;color:#0d7a5f}
+.btn-chatgpt:hover{background:#10a37f;color:#fff;border-color:#10a37f;box-shadow:0 3px 10px rgba(16,163,127,.25)}
+.btn-claude{background:#fdf5f2;border:1px solid #f3c2b2;color:#b25335}
+.btn-claude:hover{background:#d97757;color:#fff;border-color:#d97757;box-shadow:0 3px 10px rgba(217,119,87,.25)}
+.btn-deepseek{background:#f0f5ff;border:1px solid #b6d0fc;color:#1a50c8}
+.btn-deepseek:hover{background:#1c5ee8;color:#fff;border-color:#1c5ee8;box-shadow:0 3px 10px rgba(28,94,232,.25)}
+.btn-gemini{background:#f3f0fc;border:1px solid #d5cef0;color:#5a39be}
+.btn-gemini:hover{background:linear-gradient(135deg,#1a73e8,#7c4dff);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(124,77,255,.3)}
+.ai-logo-icon{font-size:15px}
+.external-arrow{font-size:12px;opacity:.7}
+.open-in-ai-tip{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.4}
+.open-in-ai-tip strong{color:var(--ink-soft)}
+
+/* --- Sección Extensión de Navegador & Modal --- */
+.ext-hero-box{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-sm);margin-top:20px}
+.ext-badge-pill{display:inline-block;background:var(--accent-wash);color:var(--accent-deep);border:1px solid var(--accent-line);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:12px}
+.ext-subheading{font-size:20px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.ext-desc{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 20px;max-width:760px}
+.ext-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:28px}
+.btn-ext-download{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-size:14px;cursor:pointer}
+.btn-cws-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px dashed var(--line-2);border-radius:var(--r-md);color:var(--muted);font-size:13px;font-weight:600;background:var(--paper)}
+.ext-features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;border-top:1px solid var(--line);padding-top:22px}
+.ext-feat-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.ext-feat-icon{font-size:24px;display:block;margin-bottom:8px}
+.ext-feat-card h4{font-size:14.5px;margin:0 0 6px;color:var(--ink)}
+.ext-feat-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+
+/* Modal de Instalación */
+.ext-modal-backdrop{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(26,27,47,.6);backdrop-filter:blur(3px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+.ext-modal-backdrop.hidden{display:none}
+.ext-modal-card{background:#fff;border-radius:var(--r-lg);max-width:560px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden;animation:fadeInUp .2s ease-out}
+.ext-modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--paper)}
+.ext-modal-head h3{margin:0;font-size:17px;color:var(--ink)}
+.ext-modal-close{background:none;border:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:4px}
+.ext-modal-close:hover{color:var(--ink);background:var(--wash)}
+.ext-modal-body{padding:22px 24px}
+.ext-modal-intro{font-size:14px;color:var(--ink-soft);margin:0 0 16px}
+.ext-steps-list{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:14px}
+.ext-steps-list li{display:flex;gap:14px;align-items:flex-start}
+.ext-step-num{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.ext-step-txt strong{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.ext-step-txt p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.4}
+.ext-code{background:var(--wash);border:1px solid var(--line);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:12px;color:var(--accent-deep)}
+.ext-modal-action-box{text-align:center;padding-top:14px;border-top:1px solid var(--line)}
+.btn-download-confirm{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:13px 20px;font-size:15px;font-weight:700;text-decoration:none;border-radius:var(--r-md)}
+</style>
+<script src="config.js"></script>
+</head>
+<body data-view="start">
+<a class="skip" href="#app">Saltar al formulario</a>
+<header class="topbar">
+<div class="bar">
+<a class="brand" href="#top" aria-label="Prompta, volver al inicio"><svg class="brandlogo" viewBox="0 0 524.4 144" role="img" aria-label="Prompta"><defs><linearGradient id="pmtile" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6848D8"/><stop offset="1" stop-color="#5C3EC9"/></linearGradient></defs><g transform="translate(12,12)"><rect width="120" height="120" rx="36" fill="url(#pmtile)"/><path d="M28,30 L54,60 L28,90" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M70,90 H90" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/><g transform="translate(150.00,31.00) scale(0.48)"><g stroke="#20213A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0.00,0)"><circle cx="50" cy="50" r="39.0" fill="none"/><path d="M11.0,11.0 L11.0,124" fill="none"/></g><g transform="translate(116.00,0)"><path d="M11.0,89.0 L11.0,11.0" fill="none"/><path d="M11.0,50 A39.0,39.0 0 0 1 50,11.0" fill="none"/></g><g transform="translate(187.00,0)"><circle cx="50" cy="50" r="39.0" fill="none"/></g><g transform="translate(299.00,0)"><path d="M11.0,89.0 L11.0,37.0 A26,26 0 0 1 63.0,37.0 L63.0,89.0" fill="none"/><path d="M63.0,37.0 A26,26 0 0 1 115.0,37.0 L115.0,89.0" fill="none"/></g><g transform="translate(439.00,0)"><circle cx="50" cy="50" r="39.0" fill="none"/><path d="M11.0,11.0 L11.0,124" fill="none"/></g><g transform="translate(567.00,0)"><path d="M22,-2 L22,89.0" fill="none"/><path d="M-4,11.0 L40,11.0" fill="none"/></g><g transform="translate(630.00,0)"><circle cx="50" cy="50" r="39.0" fill="none"/><path d="M89.0,11.0 L89.0,89.0" fill="none"/></g></g></g></g></svg></a>
+<nav class="topnav" aria-label="Navegación principal">
+<a class="navlink" href="#como-funciona">Cómo funciona</a>
+<a class="navlink" href="#bloques">Los seis bloques</a>
+<a class="navlink" href="#extension">Extensión</a>
+<a class="topcta" href="#app">Crear un prompt</a>
+</nav>
+</div>
+</header>
+<main id="top">
+<div id="site">
+<div class="page">
+<section class="hero homeonly" aria-labelledby="heroTitle">
+<div>
+<span class="eyebrow">Generador de prompts en español</span>
+<h1 id="heroTitle">Organiza tu solicitud en un prompt claro y editable.</h1>
+<p class="lede">Prompta es un generador de prompts en español: escribe tu solicitud como la tienes y la convierte en una estructura editable de hasta seis bloques que puedes revisar, ajustar y copiar para continuar en otra herramienta de IA.</p>
+<p class="fineprint">Prompta no redacta la respuesta: prepara la instrucción.</p>
+<div class="heroactions"><a class="primary" href="#app">Crear un prompt</a><a class="ghost" href="#bloques">Conocer la estructura</a></div>
+<div class="hero-trust-badge">
+  <span class="trust-shield" aria-hidden="true">🔒</span>
+  <span><strong>100% procesado en tu navegador.</strong> Tus textos nunca tocan un servidor externo ni se usan para entrenar IA. Sin costos ocultos ni suscripciones.</span>
+</div>
+</div>
+<div class="heroart" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="hv-wash" x1="112" y1="70" x2="870" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#F1ECFF"/><stop offset="1" stop-color="#FAF8FF"/></linearGradient>
+    <linearGradient id="hv-accent" x1="268" y1="118" x2="679" y2="621" gradientUnits="userSpaceOnUse"><stop stop-color="#755BE2"/><stop offset="1" stop-color="#5C3EC9"/></linearGradient>
+    <filter id="hv-shadow" x="55" y="105" width="851" height="579" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="14"/><feGaussianBlur stdDeviation="13"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix values="0 0 0 0 0.21 0 0 0 0 0.17 0 0 0 0 0.4 0 0 0 0.12 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/><feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter>
+  </defs>
+  <rect x="24" y="26" width="912" height="708" rx="58" fill="url(#hv-wash)"/>
+  <circle cx="139" cy="131" r="68" fill="#E6DFFF" opacity=".58"/>
+  <circle cx="814" cy="619" r="102" fill="#E9E3FB" opacity=".68"/>
+  <path d="M83 633c91 64 174 80 250 50" stroke="#D5CEF0" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 9"/>
+  <path d="M789 102c39 13 70 40 86 76" stroke="#DDD6F5" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 9"/>
+  <circle cx="785" cy="104" r="4" fill="#806BE1" opacity=".55"/>
+  <circle cx="808" cy="112" r="3" fill="#806BE1" opacity=".35"/>
+  <circle cx="828" cy="126" r="2.5" fill="#806BE1" opacity=".25"/>
+  <g filter="url(#hv-shadow)">
+    <g transform="rotate(-2 235 400)">
+      <rect x="92" y="252" width="294" height="342" rx="24" fill="#fff" stroke="#E7E2F1" stroke-width="2"/>
+      <rect x="117" y="279" width="31" height="31" rx="10" fill="#F0ECFC"/>
+      <path d="M126 289h13M126 295h8" stroke="#6848D8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M160 289h78" stroke="#D3D0DE" stroke-width="5" stroke-linecap="round"/>
+      <path d="M119 348c19-5 27 9 44 5 17-3 25-16 40-11" stroke="#8A86A0" stroke-width="5" stroke-linecap="round"/>
+      <path d="M119 380h122M119 396h183" stroke="#D2D0DA" stroke-width="5" stroke-linecap="round"/>
+      <path d="M119 428c15 0 21 12 36 8 14-4 22-13 38-10" stroke="#8A86A0" stroke-width="5" stroke-linecap="round"/>
+      <path d="M119 460h149M119 476h211" stroke="#D2D0DA" stroke-width="5" stroke-linecap="round"/>
+      <path d="M119 511c11-7 27-7 37 0 9 7 19 6 32 1" stroke="#8A86A0" stroke-width="5" stroke-linecap="round"/>
+      <path d="M119 543h93M119 559h160" stroke="#D2D0DA" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="333" cy="289" r="4" fill="#D8D5E3"/>
+      <circle cx="348" cy="289" r="4" fill="#D8D5E3"/>
+    </g>
+    <g>
+      <rect x="480" y="163" width="370" height="476" rx="26" fill="#fff" stroke="#E4DFF0" stroke-width="2"/>
+      <rect x="505" y="186" width="34" height="34" rx="11" fill="#6848D8"/>
+      <path d="M516 196l7 7-7 7M526 210h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M550 198h106" stroke="#A9A5B8" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="802" cy="203" r="4" fill="#D6D2E1"/>
+      <circle cx="786" cy="203" r="4" fill="#D6D2E1"/>
+      <rect x="505" y="241" width="320" height="1.5" fill="#EEEAF4"/>
+      <g><rect x="505" y="259" width="320" height="49" rx="12" fill="#FBFAFE" stroke="#EEEAF4"/><rect x="518" y="272" width="24" height="23" rx="7" fill="#EFEAFB"/><path d="M524 281h12" stroke="#6848D8" stroke-width="2" stroke-linecap="round"/><path d="M553 275h90" stroke="#514A69" stroke-width="5" stroke-linecap="round"/><path d="M553 289h198" stroke="#D6D3DF" stroke-width="4" stroke-linecap="round"/></g>
+      <g><rect x="505" y="318" width="320" height="49" rx="12" fill="#fff" stroke="#EEEAF4"/><rect x="518" y="331" width="24" height="23" rx="7" fill="#F3F0FC"/><path d="M524 340h12" stroke="#725ED1" stroke-width="2" stroke-linecap="round"/><path d="M553 334h111" stroke="#514A69" stroke-width="5" stroke-linecap="round"/><path d="M553 348h169" stroke="#D6D3DF" stroke-width="4" stroke-linecap="round"/></g>
+      <g><rect x="505" y="377" width="320" height="49" rx="12" fill="#FBFAFE" stroke="#EEEAF4"/><rect x="518" y="390" width="24" height="23" rx="7" fill="#EFEAFB"/><path d="M524 399h12" stroke="#6848D8" stroke-width="2" stroke-linecap="round"/><path d="M553 393h74" stroke="#514A69" stroke-width="5" stroke-linecap="round"/><path d="M553 407h218" stroke="#D6D3DF" stroke-width="4" stroke-linecap="round"/></g>
+      <g><rect x="505" y="436" width="320" height="49" rx="12" fill="#fff" stroke="#EEEAF4"/><rect x="518" y="449" width="24" height="23" rx="7" fill="#F3F0FC"/><path d="M524 458h12" stroke="#725ED1" stroke-width="2" stroke-linecap="round"/><path d="M553 452h126" stroke="#514A69" stroke-width="5" stroke-linecap="round"/><path d="M553 466h190" stroke="#D6D3DF" stroke-width="4" stroke-linecap="round"/></g>
+      <g><rect x="505" y="495" width="320" height="49" rx="12" fill="#FBFAFE" stroke="#EEEAF4"/><rect x="518" y="508" width="24" height="23" rx="7" fill="#EFEAFB"/><path d="M524 517h12" stroke="#6848D8" stroke-width="2" stroke-linecap="round"/><path d="M553 511h83" stroke="#514A69" stroke-width="5" stroke-linecap="round"/><path d="M553 525h204" stroke="#D6D3DF" stroke-width="4" stroke-linecap="round"/></g>
+      <g><rect x="505" y="554" width="320" height="49" rx="12" fill="#fff" stroke="#EEEAF4"/><rect x="518" y="567" width="24" height="23" rx="7" fill="#F3F0FC"/><path d="M524 576h12" stroke="#725ED1" stroke-width="2" stroke-linecap="round"/><path d="M553 570h102" stroke="#514A69" stroke-width="5" stroke-linecap="round"/><path d="M553 584h181" stroke="#D6D3DF" stroke-width="4" stroke-linecap="round"/></g>
+    </g>
+  </g>
+  <path d="M386 424h54" stroke="url(#hv-accent)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M433 415l10 9-10 9" stroke="#6848D8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="401" cy="424" r="4" fill="#BFB2F4"/>
+  <circle cx="417" cy="424" r="3" fill="#9D8AE9"/>
+</svg>
+</div>
+</section>
+
+<div class="appwrap">
+<section id="app" class="panel" aria-labelledby="appTitle">
+<div class="panelhead"><div><h2 id="appTitle">Prepara tu prompt</h2><p class="panelsub">Una estructura editable para desarrollar tu solicitud.</p></div><span class="panelnote">Hasta 6 bloques</span></div>
+
+<section id="start">
+<div class="field template-field">
+  <div class="template-header">
+    <div class="template-title-wrap">
+      <label class="label" for="templateSelect" style="margin-bottom:0">📋 Mis Plantillas</label>
+      <span class="template-pill">LocalStorage</span>
+    </div>
+    <button class="template-del-btn hidden" id="deleteTemplateBtn" type="button" title="Eliminar la plantilla seleccionada">✕ Eliminar</button>
+  </div>
+  <p class="hint">Carga una plantilla para pre-llenar Contexto y Tono automáticamente sin tener que escribirlos cada día.</p>
+  <div class="template-select-wrap">
+    <select id="templateSelect" class="template-select" aria-label="Cargar mi plantilla">
+      <option value="">-- Cargar mi plantilla: [Tienda de Ropa / Tesis / YouTube] --</option>
+    </select>
+  </div>
+  <div id="templateBanner" class="template-banner hidden">
+    <span class="template-banner-icon">⚡</span>
+    <span id="templateBannerText" class="template-banner-text"></span>
+    <button id="clearTemplateBtn" class="template-banner-clear" type="button">Quitar</button>
+  </div>
+</div>
+<div class="field">
+<label class="label" for="idea">Tu solicitud</label>
+<p class="hint" id="ideaHint">Describe qué necesitas y añade los datos relevantes que ya tienes.</p>
+<textarea id="idea" aria-describedby="ideaHint" placeholder="Escribe o pega aquí tu solicitud."></textarea>
+</div>
+<div class="field">
+<span class="label" id="areaLabel">Enfoque</span>
+<p class="hint" id="areaHint">Elige un enfoque o deja «Automático» para que se determine a partir del texto.</p>
+<div class="chips" role="group" aria-labelledby="areaLabel" aria-describedby="areaHint">
+<button class="chip selected" data-category="auto" aria-pressed="true" type="button">Automático</button>
+<button class="chip" data-category="images" aria-pressed="false" type="button">Imágenes</button>
+<button class="chip" data-category="writing" aria-pressed="false" type="button">Redacción</button>
+<button class="chip" data-category="learning" aria-pressed="false" type="button">Aprendizaje e investigación</button>
+<button class="chip" data-category="work" aria-pressed="false" type="button">Trabajo</button>
+</div>
+</div>
+<div class="field">
+<span class="label" id="levelLabel">Modalidad</span>
+<p class="hint" id="levelHint">Elige si quieres generar el prompt directamente o responder aclaraciones antes.</p>
+<div class="modes" role="group" aria-labelledby="levelLabel" aria-describedby="levelHint">
+<button class="mode selected" data-level="basic" aria-pressed="true" type="button"><b>Básico</b><small>Genera el prompt sin pasos de aclaración.</small></button>
+<button class="mode" data-level="guided" aria-pressed="false" type="button"><b>Guiado</b><small>Responde 4 preguntas para precisar la solicitud.</small></button>
+<button class="mode" data-level="advanced" aria-pressed="false" type="button"><b>Avanzado</b><small>Responde 8 preguntas para precisar la solicitud.</small></button>
+</div>
+</div>
+<div class="submit">
+<p class="privacy"><strong>Privacidad</strong> Las solicitudes se procesan directamente con el modelo de IA que configures (Groq, OpenRouter o DeepSeek) usando tu propia API Key. Si no configuras una clave, el proceso ocurre localmente en tu navegador. <a href="#privacidad">Política de privacidad</a>.</p>
+<button class="primary" id="startBtn" type="button">Generar prompt</button>
+</div>
+<div id="startStatus" class="status" role="status" aria-live="polite"></div>
+<noscript><p class="small">La creación de prompts necesita JavaScript activado. La explicación del método y los seis bloques están disponibles más abajo sin necesidad de activarlo.</p></noscript>
+</section>
+
+<section id="chat" class="hidden" aria-label="Aclaraciones sobre tu solicitud">
+<div class="flowhead"><button class="back" id="backStart" type="button">← Volver a la solicitud</button><div class="flowhead-right"><span class="progress" id="progress">Pregunta 1 de 4 · Guiado</span><button class="jump-to-blocks" id="jumpToResultBtn" type="button" title="Saltar directamente a la pantalla de bloques">Saltar a bloques →</button></div></div>
+<div class="rawblock"><span class="rawlabel">Tu solicitud</span><p class="rawtext" id="rawSummary"></p></div>
+<div id="chatError" class="errorbox hidden" role="alert"></div>
+<div id="questionWrap">
+<p class="kicker" id="questionKicker">Aclaración</p>
+<h2 class="question" id="questionText"></h2>
+<label class="label" for="answer">Tu respuesta</label>
+<textarea id="answer" class="answer" placeholder="Escribe tu respuesta."></textarea>
+<div class="actions"><button class="primary" id="answerBtn" type="button">Continuar</button><button class="secondary btn-finish-with-current" id="finishWithCurrentBtn" type="button" title="Generar el prompt con las respuestas actuales sin responder más preguntas">Generar prompt con lo que tengo ⚡</button><button class="secondary" id="dontKnowBtn" type="button">No tengo ese dato</button><button class="secondary" id="skipBtn" type="button">Omitir</button><button class="action-finish-now" id="finishNowBtn" type="button" title="Generar el prompt inmediatamente sin responder más preguntas">⚡ Generar prompt ahora</button></div>
+</div>
+<div class="status" id="chatStatus" role="status" aria-live="polite"></div>
+</section>
+
+<section id="result" class="hidden" aria-label="Prompt generado">
+<div class="flowhead"><button class="back" id="backResult" type="button">← Volver a la solicitud</button><span class="progress" id="resultBadge">Prompt estructurado</span></div>
+<h2 class="resulttitle" id="resultTitle">Tu prompt estructurado</h2>
+<p class="resultdesc" id="resultDesc">Revisa y edita cada bloque antes de copiar el prompt.</p>
+<div class="meta"><span class="metaitem" id="metaMode">Básico</span><span class="metaitem" id="metaSize"></span><span class="metaitem" id="metaParts"></span></div>
+<div id="promptBlocks" class="promptblocks"></div>
+<p class="small">Los cambios que hagas en los bloques se incluirán al copiar el prompt.</p>
+<details class="compare-view" id="compareBox" open>
+  <summary class="compare-summary">
+    <span class="compare-title">⚖️ Vista comparativa: Antes (Idea cruda) vs. Después (Prompt estructurado)</span>
+    <span class="compare-tag">Ver transformación</span>
+  </summary>
+  <div class="compare-body">
+    <div class="compare-col before-col">
+      <div class="compare-col-header">
+        <span class="compare-badge before-badge">Antes</span>
+        <span class="compare-subtitle">Tu idea original</span>
+      </div>
+      <div class="compare-text" id="compareOriginalText"></div>
+    </div>
+    <div class="compare-col after-col">
+      <div class="compare-col-header">
+        <span class="compare-badge after-badge">Después</span>
+        <span class="compare-subtitle">Prompt estructurado en bloques</span>
+      </div>
+      <div class="compare-text" id="compareStructuredText"></div>
+    </div>
+  </div>
+</details>
+<details class="original hidden" id="originalBox"><summary>Ver solicitud original</summary><p id="originalText"></p></details>
+<div id="resultStatus" class="status" role="status" aria-live="polite"></div>
+<div class="actions"><button class="primary" id="copyBtn" type="button">Copiar prompt</button><button class="secondary btn-save-template" id="saveTemplateBtn" type="button" title="Guardar este Contexto y Tono en LocalStorage para tus futuros prompts">⭐ Guardar como plantilla</button><button class="secondary" id="refineToggle" type="button">Ajustar prompt</button><button class="secondary" id="newBtn" type="button">Empezar de nuevo</button></div>
+<div id="openInAiWrap" class="open-in-ai hidden">
+  <div class="open-in-ai-header">
+    <span class="open-in-ai-icon">🚀</span>
+    <span class="open-in-ai-title"><strong>¡Prompt copiado al portapapeles!</strong> Pruébalo directamente en tu IA de preferencia:</span>
+  </div>
+  <div class="open-in-ai-buttons">
+    <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="ai-launch-btn btn-chatgpt" id="openChatGptBtn">
+      <span class="ai-logo-icon">🤖</span>
+      <span>Abrir en ChatGPT</span>
+      <span class="external-arrow">↗</span>
+    </a>
+    <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="ai-launch-btn btn-claude" id="openClaudeBtn">
+      <span class="ai-logo-icon">🧠</span>
+      <span>Abrir en Claude</span>
+      <span class="external-arrow">↗</span>
+    </a>
+    <a href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer" class="ai-launch-btn btn-deepseek" id="openDeepSeekBtn">
+      <span class="ai-logo-icon">🐋</span>
+      <span>Abrir en DeepSeek</span>
+      <span class="external-arrow">↗</span>
+    </a>
+    <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="ai-launch-btn btn-gemini" id="openGeminiBtn">
+      <span class="ai-logo-icon">✨</span>
+      <span>Abrir en Gemini</span>
+      <span class="external-arrow">↗</span>
+    </a>
+  </div>
+  <p class="open-in-ai-tip">El prompt ya está copiado. Al abrir la herramienta solo debes presionar <strong>Ctrl + V</strong> (o Pegar) y enviar.</p>
+</div>
+<div id="saveTemplatePanel" class="refine hidden">
+  <label class="label" for="templateNameInput">Guardar como plantilla en tu navegador</label>
+  <p class="hint">Guarda el Contexto y Tono de este prompt en el LocalStorage de tu equipo (100% privado, sin servidor ni cuentas) para reusarlos cuando quieras.</p>
+  <div class="template-save-row">
+    <input type="text" id="templateNameInput" class="template-name-input" placeholder="Nombre de tu plantilla (ej: Tienda de Ropa, Tesis, YouTube...)" maxlength="45">
+    <div class="actions">
+      <button class="primary" id="confirmSaveTemplateBtn" type="button">Guardar plantilla</button>
+      <button class="secondary" id="cancelSaveTemplateBtn" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+<div id="refinePanel" class="refine hidden"><label class="label" for="refineInput">¿Qué quieres ajustar?</label><p class="hint">Describe el cambio que quieres aplicar al prompt.</p><textarea id="refineInput" placeholder="Indica el ajuste que necesitas."></textarea><div class="actions"><button class="primary" id="applyRefine" type="button">Aplicar ajuste</button><button class="secondary" id="cancelRefine" type="button">Cancelar</button></div></div>
+<p class="small">El contenido de esta sesión puede perderse al recargar o cerrar la página.</p>
+</section>
+</section>
+</div>
+
+<section id="como-funciona" class="band homeonly" aria-labelledby="howTitle">
+<div class="bandhead"><span class="eyebrow">Cómo funciona</span><h2 id="howTitle">Del texto inicial al prompt editable</h2><p>El proceso tiene tres pasos y no requiere configuración previa.</p></div>
+<ol class="steps">
+<li class="step"><span class="stepicon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" focusable="false"><rect x="13" y="13" width="102" height="102" rx="26" fill="#F3F0FC"/><rect x="31" y="27" width="66" height="74" rx="13" fill="#fff" stroke="#E4DFF0" stroke-width="2"/><path d="M42 46c7-4 13 4 21 0 6-3 10-4 15-1" stroke="#88839C" stroke-width="4" stroke-linecap="round"/><path d="M42 57h38M42 69c6-4 12 4 19 0 5-3 9-3 13-1" stroke="#C8C4D5" stroke-width="4" stroke-linecap="round"/><path d="M42 80h42M42 91h28" stroke="#C8C4D5" stroke-width="4" stroke-linecap="round"/><circle cx="91" cy="42" r="5" fill="#6848D8"/></svg></span><span class="stepnum">01</span><h3>Escribe tu solicitud</h3><p>Describe lo que necesitas y aporta los datos que consideres importantes.</p></li>
+<li class="step"><span class="stepicon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" focusable="false"><rect x="13" y="13" width="102" height="102" rx="26" fill="#F3F0FC"/><g stroke="#E4DFF0" stroke-width="1.5"><rect x="29" y="28" width="31" height="20" rx="7" fill="#fff"/><rect x="68" y="28" width="31" height="20" rx="7" fill="#fff"/><rect x="29" y="54" width="31" height="20" rx="7" fill="#fff"/><rect x="68" y="54" width="31" height="20" rx="7" fill="#fff"/><rect x="29" y="80" width="31" height="20" rx="7" fill="#fff"/></g><path d="M36 38h16M75 38h12M36 64h12M75 64h16M36 90h17" stroke="#8A86A0" stroke-width="2.6" stroke-linecap="round"/><rect x="68" y="80" width="31" height="20" rx="7" fill="#fff" stroke="#6848D8" stroke-width="1.5"/><path d="M75 90h10" stroke="#8A86A0" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="stepnum">02</span><h3>Elige la modalidad</h3><p>Genera el prompt directamente o responde aclaraciones para precisar la solicitud.</p></li>
+<li class="step"><span class="stepicon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" focusable="false"><rect x="13" y="13" width="102" height="102" rx="26" fill="#F3F0FC"/><rect x="31" y="27" width="35" height="46" rx="8" fill="#fff" stroke="#DCD7E9" stroke-width="2"/><path d="M39 40h19M39 49h13M39 58h16" stroke="#C6C2D2" stroke-width="3" stroke-linecap="round"/><path d="M52 48v45a7 7 0 0 0 7 7h24a7 7 0 0 0 7-7V60l-12-12H59a7 7 0 0 0-7 7Z" fill="#fff" stroke="#6848D8" stroke-width="2.5" stroke-linejoin="round"/><path d="M78 49v12h11" stroke="#6848D8" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 78h17M62 88h17" stroke="#8A86A0" stroke-width="3" stroke-linecap="round"/></svg></span><span class="stepnum">03</span><h3>Revisa y copia</h3><p>Edita los bloques y copia el prompt para continuar en tu herramienta de IA.</p></li>
+</ol>
+</section>
+
+<section id="bloques" class="band homeonly" aria-labelledby="blocksTitle">
+<div class="bandhead"><span class="eyebrow">Estructura</span><h2 id="blocksTitle">Una estructura en seis bloques</h2><p>El prompt puede organizarse en seis apartados. Cada uno cumple una función distinta; revisa que el resultado represente tu solicitud y no dé por ciertos datos que no incluiste.</p></div>
+<ol class="blocks">
+<li class="bi"><span class="binum">01</span><h3>Rol</h3><p>Define desde qué perfil debe abordarse la tarea.</p></li>
+<li class="bi"><span class="binum">02</span><h3>Tarea</h3><p>Indica la acción y el entregable solicitado.</p></li>
+<li class="bi"><span class="binum">03</span><h3>Contexto</h3><p>Reúne los datos y antecedentes incluidos en la solicitud.</p></li>
+<li class="bi"><span class="binum">04</span><h3>Tono y estilo</h3><p>Especifica el registro y el público del resultado.</p></li>
+<li class="bi"><span class="binum">05</span><h3>Formato de salida</h3><p>Describe la estructura y la extensión esperadas.</p></li>
+<li class="bi"><span class="binum">06</span><h3>Restricciones y límites</h3><p>Establece condiciones, límites y aspectos que deben evitarse.</p></li>
+</ol>
+</section>
+
+<section id="extension" class="band homeonly" aria-labelledby="extTitle">
+<div class="bandhead">
+  <span class="eyebrow">Extensión de Navegador</span>
+  <h2 id="extTitle">Prompta directamente en ChatGPT, Claude y Gemini</h2>
+  <p>El copiloto universal que vive al costado de tu IA. Escribe tu idea en el panel lateral y el prompt se inyecta directamente en el chat sin copiar y pegar.</p>
+</div>
+<div class="ext-hero-box">
+  <div class="ext-hero-content">
+    <div class="ext-badge-pill">⚡ Manifest V3 para Chrome, Edge y Brave</div>
+    <h3 class="ext-subheading">Abre el panel con <kbd>Alt + P</kbd> y auto-inyecta tus prompts</h3>
+    <p class="ext-desc">Disponible en cualquier pestaña de <strong>ChatGPT, Claude, Gemini y DeepSeek</strong>. Compatible con tus plantillas guardadas en LocalStorage y 100% privado.</p>
+    <div class="ext-actions">
+      <button type="button" class="primary btn-ext-download" id="openExtModalBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar Extensión (.ZIP)
+      </button>
+      <span class="btn-cws-badge" title="Próximamente en Chrome Web Store">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+        Chrome Web Store (Próximamente)
+      </span>
+    </div>
+  </div>
+  <div class="ext-features-grid">
+    <div class="ext-feat-card">
+      <span class="ext-feat-icon">⚡</span>
+      <h4>Auto-Inyección en 1 Clic</h4>
+      <p>Detecta el cuadro de texto de ChatGPT o Claude y escribe el prompt estructurado listo para enviar.</p>
+    </div>
+    <div class="ext-feat-card">
+      <span class="ext-feat-icon">📑</span>
+      <h4>SidePanel Nativo</h4>
+      <p>No se cierra al hacer clic afuera. Se mantiene a tu lado mientras conversas con cualquier IA.</p>
+    </div>
+    <div class="ext-feat-card">
+      <span class="ext-feat-icon">🔒</span>
+      <h4>100% Privado</h4>
+      <p>Funciona directo en tu equipo con LocalStorage sin rastreo ni servidores intermedios.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Modal de Instalación en 3 Pasos -->
+<div id="extensionModal" class="ext-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+  <div class="ext-modal-card">
+    <div class="ext-modal-head">
+      <h3 id="extModalTitle">Instalar Prompta en tu Navegador</h3>
+      <button type="button" class="ext-modal-close" id="closeExtModalBtn" aria-label="Cerrar modal">&times;</button>
+    </div>
+    <div class="ext-modal-body">
+      <p class="ext-modal-intro">Sigue estos <strong>3 pasos sencillos</strong> para activar Prompta en Chrome, Edge o Brave:</p>
+      <ol class="ext-steps-list">
+        <li>
+          <div class="ext-step-num">1</div>
+          <div class="ext-step-txt">
+            <strong>Descarga y descomprime el ZIP:</strong>
+            <p>Descarga el archivo y descomprímelo en una carpeta de tu preferencia (ej: en Documentos o tu carpeta de Extensiones).</p>
+          </div>
+        </li>
+        <li>
+          <div class="ext-step-num">2</div>
+          <div class="ext-step-txt">
+            <strong>Abre la gestión de extensiones:</strong>
+            <p>Escribe <code class="ext-code">chrome://extensions</code> en la barra de direcciones y activa la casilla <strong>"Modo de desarrollador"</strong> (arriba a la derecha).</p>
+          </div>
+        </li>
+        <li>
+          <div class="ext-step-num">3</div>
+          <div class="ext-step-txt">
+            <strong>Carga la extensión:</strong>
+            <p>Haz clic en el botón <strong>"Cargar descomprimida"</strong> y selecciona la carpeta que acabas de descomprimir.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="ext-modal-action-box">
+        <a href="descargas/prompta-extension.zip" download="prompta-extension.zip" class="primary btn-download-confirm" id="confirmDownloadExtBtn">
+          📥 Descargar prompta-extension.zip (40 KB)
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="cta homeonly"><div class="ctacard"><h2>Prepara tu prompt</h2><p>Escribe tu solicitud y revisa cada bloque antes de usarlo en tu herramienta de IA.</p><a class="primary" href="#app">Crear un prompt</a></div></section>
+</div>
+</div>
+
+<div id="docview" class="page doc hidden">
+<a class="docback" href="#">← Volver al inicio</a>
+<article id="doc-privacidad" class="hidden"><span id="privacidad" aria-hidden="true"></span>
+<h2 class="doctitle">Política de privacidad</h2>
+<p class="docmeta">Última actualización: 21 de noviembre de 2026.</p>
+<p>Esta política describe qué ocurre con la información cuando usas Prompta. Está escrita a partir del funcionamiento actual del servicio y se actualiza cuando ese funcionamiento cambia.</p>
+<h3 class="docsec">1. Responsable y contacto</h3>
+<p>Prompta es el nombre del servicio que opera este sitio. Para cualquier asunto relacionado con datos personales puedes escribir a <a href="mailto:creativenexusentertainment@gmail.com">creativenexusentertainment@gmail.com</a>.</p>
+<h3 class="docsec">2. Qué datos se tratan</h3>
+<ul>
+<li>El texto de tu solicitud, tus respuestas a las preguntas de aclaración y las indicaciones de ajuste que escribas.</li>
+<li>Datos técnicos de acceso que registra el proveedor de alojamiento, como la dirección IP, la fecha y el tipo de navegador, con fines de seguridad y operación.</li>
+</ul>
+<p>El servicio no requiere cuenta ni registro, y no solicita tu nombre, tu documento, tu dirección ni datos de pago.</p>
+<h3 class="docsec">3. Para qué se usan y con quién se comparten</h3>
+<p>El texto que escribes se envía únicamente al proveedor de IA que configures (Groq, OpenRouter o DeepSeek) usando tu clave personal para generar el prompt. Si decides no usar clave de API, todo el proceso se ejecuta localmente en tu navegador sin enviar datos al exterior.</p>
+<p>No se venden ni se ceden datos a terceros con fines publicitarios, y no se usan para entrenar modelos por cuenta propia.</p>
+<h3 class="docsec">4. Conservación</h3>
+<p>Prompta no guarda tu texto ni el prompt resultante en servidores externos. Tu clave de API se conserva únicamente en tu configuración local o navegador. Ambos permanecen en la memoria de la página mientras la sesión está abierta y desaparecen al recargar o cerrar la pestaña.</p>
+<h3 class="docsec">5. Cookies y medición</h3>
+<p>El sitio no usa cookies de analítica, publicidad ni rastreadores de terceros. No hay píxeles de redes sociales ni herramientas de perfilamiento.</p>
+<h3 class="docsec">6. Tus derechos</h3>
+<p>Puedes escribir al correo de contacto para solicitar información sobre los datos que estén en poder del responsable, pedir su corrección o su eliminación, o presentar una reclamación. También puedes usar ese correo para retirar cualquier consentimiento que hayas dado.</p>
+<h3 class="docsec">7. Menores de edad</h3>
+<p>El servicio no está dirigido a menores de edad y no se solicita información de menores de forma consciente.</p>
+<h3 class="docsec">8. Cambios en esta política</h3>
+<p>Si el funcionamiento del servicio cambia —por ejemplo, si se añaden cuentas, historial o medición—, esta página se actualizará antes de que ese cambio entre en funcionamiento, con su nueva fecha.</p>
+<div class="box"><p>Resumen corto: escribes un texto, se envía al proveedor de IA que configures con tu clave (o se procesa localmente si no usas clave) y la app no lo almacena. Si tienes dudas, escribe a <a href="mailto:creativenexusentertainment@gmail.com">creativenexusentertainment@gmail.com</a>.</p></div>
+</article>
+<article id="doc-terminos" class="hidden"><span id="terminos" aria-hidden="true"></span>
+<h2 class="doctitle">Términos de uso</h2>
+<p class="docmeta">Última actualización: 21 de noviembre de 2026.</p>
+<p>Al usar Prompta aceptas estos términos. Describen qué ofrece el servicio y qué puedes esperar de él.</p>
+<h3 class="docsec">1. Objeto del servicio</h3>
+<p>Prompta es una herramienta que organiza una solicitud escrita en español en un prompt estructurado, editable por bloques, para que lo uses en la herramienta de inteligencia artificial que prefieras.</p>
+<h3 class="docsec">2. Qué hace y qué no hace</h3>
+<ul>
+<li>Prepara la instrucción: no responde la solicitud original ni ejecuta el trabajo que describes.</li>
+<li>Puede omitir un bloque cuando tu texto no ofrece base suficiente para escribirlo.</li>
+<li>El resultado se genera con el modelo de IA configurado (o motor local) y puede contener omisiones o lecturas imprecisas de tu texto. Debes revisarlo antes de usarlo.</li>
+<li>No se garantizan resultados concretos, calidad, posicionamiento ni rendimiento de la herramienta de IA en la que uses el prompt.</li>
+</ul>
+<h3 class="docsec">3. Uso aceptable</h3>
+<p>Al usar el servicio te comprometes a no introducir contenido ilícito, a no incluir datos personales de terceros sin su autorización, a no intentar eludir los límites técnicos del servicio y a no usarlo para generar instrucciones destinadas a causar daño.</p>
+<h3 class="docsec">4. Contenido que escribes</h3>
+<p>El texto que escribes es tuyo y sigue siendo tuyo. Eres responsable de los datos que decidas incluir: evita compartir información personal, confidencial o sujeta a secreto. El prompt generado puedes usarlo libremente bajo tu responsabilidad.</p>
+<p>La marca, el logotipo, el diseño y los textos de este sitio pertenecen a su titular y no pueden reproducirse como propios.</p>
+<h3 class="docsec">5. Disponibilidad y cambios</h3>
+<p>El servicio depende de las API de los proveedores de IA y de las funciones del navegador. Puede interrumpirse, cambiar o dejar de estar disponible sin aviso previo. Estas condiciones también pueden actualizarse; la fecha de la última versión aparece al inicio de esta página.</p>
+<h3 class="docsec">6. Límites de responsabilidad</h3>
+<p>El servicio se ofrece tal como está y según disponibilidad. En la medida en que la ley aplicable lo permita, el titular no responde por daños derivados del uso del prompt generado, de su interpretación por otra herramienta ni de la interrupción del servicio. Nada en estos términos excluye responsabilidades que no puedan excluirse legalmente.</p>
+<h3 class="docsec">7. Enlaces y servicios de terceros</h3>
+<p>El servicio se comunica con el proveedor de IA que elijas y el prompt que copies lo puedes usar en otras herramientas; esos servicios tienen sus propios términos y políticas, ajenos a Prompta.</p>
+<h3 class="docsec">8. Contacto</h3>
+<p>Para consultas sobre estos términos escribe a <a href="mailto:creativenexusentertainment@gmail.com">creativenexusentertainment@gmail.com</a>.</p>
+</article>
+<article id="doc-contacto" class="hidden"><span id="contacto" aria-hidden="true"></span>
+<h2 class="doctitle">Contacto</h2>
+<p class="docmeta">Última actualización: 21 de noviembre de 2026.</p>
+<p>Para dudas sobre el funcionamiento de la herramienta, problemas con un prompt o asuntos de privacidad, escríbenos por correo.</p>
+<div class="box">
+<p><strong>Correo:</strong> <a href="mailto:creativenexusentertainment@gmail.com?subject=Consulta%20sobre%20Prompta">creativenexusentertainment@gmail.com</a></p>
+<p><strong>Sobre qué escribir:</strong> fallos de la herramienta, dudas sobre cómo se organiza un prompt, solicitudes relacionadas con datos personales o propuestas de colaboración.</p>
+</div>
+<h3 class="docsec">Qué conviene incluir</h3>
+<ul>
+<li>Una descripción breve de lo que necesitas, sin datos personales sensibles.</li>
+<li>Si es un fallo, el navegador que usas y el mensaje que apareció en pantalla.</li>
+<li>No envíes contraseñas, documentos de identidad ni información confidencial.</li>
+</ul>
+<h3 class="docsec">Cómo funciona este canal</h3>
+<p>El sitio no tiene formularios ni recoge datos a través de ellos. La atención se realiza por correo electrónico y se responde en el orden en que llegan los mensajes, según disponibilidad. Para asuntos de datos personales, la <a href="#privacidad">política de privacidad</a> describe qué información trata el servicio.</p>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="page">
+<div class="fgrid">
+<div class="fbrand">
+<a class="brand" href="#top" aria-label="Prompta, volver al inicio"><svg class="brandlogo" viewBox="0 0 524.4 144" role="img" aria-label="Prompta"><g transform="translate(12,12)"><rect width="120" height="120" rx="36" fill="#FFFFFF"/><path d="M28,30 L54,60 L28,90" fill="none" stroke="#6848D8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M70,90 H90" fill="none" stroke="#6848D8" stroke-width="13" stroke-linecap="round"/><g transform="translate(150.00,31.00) scale(0.48)"><g stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0.00,0)"><circle cx="50" cy="50" r="39.0" fill="none"/><path d="M11.0,11.0 L11.0,124" fill="none"/></g><g transform="translate(116.00,0)"><path d="M11.0,89.0 L11.0,11.0" fill="none"/><path d="M11.0,50 A39.0,39.0 0 0 1 50,11.0" fill="none"/></g><g transform="translate(187.00,0)"><circle cx="50" cy="50" r="39.0" fill="none"/></g><g transform="translate(299.00,0)"><path d="M11.0,89.0 L11.0,37.0 A26,26 0 0 1 63.0,37.0 L63.0,89.0" fill="none"/><path d="M63.0,37.0 A26,26 0 0 1 115.0,37.0 L115.0,89.0" fill="none"/></g><g transform="translate(439.00,0)"><circle cx="50" cy="50" r="39.0" fill="none"/><path d="M11.0,11.0 L11.0,124" fill="none"/></g><g transform="translate(567.00,0)"><path d="M22,-2 L22,89.0" fill="none"/><path d="M-4,11.0 L40,11.0" fill="none"/></g><g transform="translate(630.00,0)"><circle cx="50" cy="50" r="39.0" fill="none"/><path d="M89.0,11.0 L89.0,89.0" fill="none"/></g></g></g></g></svg></a>
+<p>Organiza solicitudes en prompts editables por bloques.</p>
+</div>
+<div class="fcol"><p class="fhead">Producto</p><a href="#como-funciona">Cómo funciona</a><a href="#bloques">Los seis bloques</a><a href="#app">Crear un prompt</a></div>
+<div class="fcol"><p class="fhead">Información</p><a href="#privacidad">Privacidad</a><a href="#terminos">Términos</a><a href="#contacto">Contacto</a></div>
+</div>
+<div class="footer-trust-banner">
+  <div class="ftrust-pill">
+    <span class="ftrust-icon">🔒</span>
+    <span><strong>100% procesado en tu navegador:</strong> Tus textos nunca tocan un servidor externo ni se usan para entrenar IA. Herramienta 100% gratuita, privada y sin suscripciones.</span>
+  </div>
+</div>
+<p class="fnotice">Revisa el prompt antes de usarlo. La respuesta final la genera la herramienta de IA que elijas. Prompta estructura las solicitudes mediante tu proveedor de IA configurado o el motor local en tu navegador.</p>
+<div class="fbottom"><span>© <span id="year">2026</span> Prompta</span><a href="mailto:creativenexusentertainment@gmail.com">creativenexusentertainment@gmail.com</a></div>
+</div>
+</footer>
+
+<!-- Modal de Configuración de API Key -->
+<div id="apiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="modalTitle" class="modal-title">⚙️ Conexión con Inteligencia Artificial</h2>
+      <button id="closeApiModal" class="modal-close" type="button" aria-label="Cerrar ventana">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">Conecta tu API Key de <strong>Groq</strong>, <strong>OpenRouter</strong> o <strong>DeepSeek</strong> para que Prompta use modelos de IA avanzados para redactar los prompts estructurados y formular preguntas de contexto.</p>
+      
+      <div class="field-group">
+        <label for="cfgProvider" class="field-label">Proveedor de IA:</label>
+        <select id="cfgProvider" class="field-select">
+          <option value="groq">Groq (Ultra rápido - Recomendado)</option>
+          <option value="openrouter">OpenRouter (Múltiples modelos / Claude / Llama / Gemini)</option>
+          <option value="deepseek">DeepSeek (Oficial)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="cfgApiKey" class="field-label">Clave de API (API Key):</label>
+        <div class="input-with-toggle">
+          <input type="password" id="cfgApiKey" class="field-input" placeholder="gsk_... / sk-or-... / sk-..." autocomplete="off">
+          <button type="button" id="toggleApiKeyVis" class="ghost-toggle">Mostrar</button>
+        </div>
+        <div class="field-helper" id="apiKeyHelper">Obtén tu clave gratis en <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></div>
+      </div>
+
+      <div class="field-group">
+        <label for="cfgModel" class="field-label">Modelo a utilizar:</label>
+        <input type="text" id="cfgModel" class="field-input" value="qwen/qwen3.8-27b">
+        <div class="field-helper" id="modelHelper">Sugeridos: qwen/qwen3.8-27b, openai/gpt-oss-120b</div>
+      </div>
+
+      <div id="apiTestStatus" class="status"></div>
+    </div>
+    <div class="modal-actions">
+      <button id="testApiBtn" type="button" class="ghost">Probar conexión</button>
+      <button id="saveApiBtn" type="button" class="primary">Guardar clave</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BLOCK_LABELS={rol:'Rol',tarea:'Tarea',contexto:'Contexto',tono:'Tono y estilo',formato:'Formato de salida',restricciones:'Restricciones y límites'};
+const state={level:'basic',idea:'',category:'auto',questions:[],answers:[],index:0,blocks:[],analysis:null,current:null,phase:'start',activeTemplate:null};
+
+/* ===== MOTOR INICIO ===== */
+/* Estructura una solicitud en seis bloques con reglas locales.
+   No usa red, ni modelos, ni almacenamiento: todo ocurre en el navegador. */
+
+const ACC=/[\u0300-\u036f]/g;
+function plain(s){return String(s==null?'':s).normalize('NFD').replace(ACC,'').toLowerCase()}
+function tidy(s){return String(s==null?'':s).replace(/\s+/g,' ').replace(/^[\s,;:.!?\-–—«»"']+/,'').replace(/[\s,;:\-–—]+$/,'').trim()}
+function endDot(s){const t=tidy(s);if(!t)return '';return /[.!?…]$/.test(t)?t:t+'.'}
+function capFirst(s){const t=String(s||'');return t?t.charAt(0).toUpperCase()+t.slice(1):t}
+function lowerFirst(s){
+  const t=String(s||'');
+  if(!t)return t;
+  const first=t.split(/\s+/)[0];
+  if(/^[A-ZÁÉÍÓÚÑ]{2,}$/.test(first))return t;
+  return t.charAt(0).toLowerCase()+t.slice(1);
+}
+function firstClause(s){
+  const t=String(s||'').split(/[.;]/)[0];
+  return tidy(t).replace(/[.,;:]+$/,'');
+}
+function joinList(items){
+  const a=(items||[]).filter(Boolean);
+  if(!a.length)return '';
+  if(a.length===1)return a[0];
+  if(a.length===2)return a[0]+' y '+a[1];
+  return a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+}
+function uniqueBy(list,key){
+  const seen=new Set(),out=[];
+  (list||[]).forEach(x=>{const k=key(x);if(seen.has(k))return;seen.add(k);out.push(x)});
+  return out;
+}
+function wordCount(text){const t=String(text||'').trim();return t?t.split(/\s+/).length:0}
+
+const SEP='\u0001';
+function sentences(text){
+  const raw=String(text||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').trim();
+  const marked=raw.replace(/([.!?…])\s+/g,'$1'+SEP).replace(/\n+/g,SEP).replace(/;\s+/g,SEP);
+  return marked.split(SEP).map(tidy).filter(s=>s.length>1);
+}
+
+/* ---------- Léxicos ---------- */
+const CHANNELS=[
+  {re:/\binstagram\b|\big\b|\breels?\b|\bstories\b/,label:'Instagram',inPhrase:'Instagram',social:true},
+  {re:/\btiktok\b/,label:'TikTok',inPhrase:'TikTok',social:true},
+  {re:/\bfacebook\b|\bfb\b/,label:'Facebook',inPhrase:'Facebook',social:true},
+  {re:/\bwhatsapp\b|\bwsp\b|\bwpp\b/,label:'WhatsApp',inPhrase:'WhatsApp',social:false},
+  {re:/\byoutube\b/,label:'YouTube',inPhrase:'YouTube',social:true},
+  {re:/\blinkedin\b/,label:'LinkedIn',inPhrase:'LinkedIn',social:true},
+  {re:/\btwitter\b|\btuits?\b|\btweets?\b/,label:'X (Twitter)',inPhrase:'X',social:true},
+  {re:/\bblog\b/,label:'blog',inPhrase:'el blog',social:false},
+  {re:/\bcorreo\b|\bemail\b|\be-mail\b|\bnewsletter\b|\bboletin\b/,label:'correo electrónico',inPhrase:'el correo electrónico',social:false},
+  {re:/\bpagina web\b|\bsitio web\b|\blanding\b|\bweb\b/,label:'página web',inPhrase:'la página web',social:false},
+  {re:/\bpodcast\b/,label:'pódcast',inPhrase:'el pódcast',social:false}
+];
+const TONE_LEX=[
+  ['juvenil',['juvenil','juveniles']],
+  ['cercano',['cercano','cercana','amigable','calido','calida','cercania']],
+  ['profesional',['profesional','profesionales']],
+  ['formal',['formal','serio','seria','institucional','corporativo']],
+  ['informal',['informal','relajado','relajada','casual','descomplicado','parchado','parchada','parcero','tranquilo']],
+  ['divertido',['divertido','divertida','comico','humor','chistoso','alegre']],
+  ['elegante',['elegante','sofisticado','sofisticada','premium','exclusivo','minimalista','lujoso']],
+  ['directo',['directo','directa','concreto','concreta','sin rodeos']],
+  ['técnico',['tecnico','tecnica','especializado','preciso']],
+  ['persuasivo',['persuasivo','vendedor','comercial','convincente','llamativo']],
+  ['inspirador',['inspirador','emotivo','aspiracional','motivador']],
+  ['sencillo',['sencillo','simple','claro','facil','cotidiano']],
+  ['respetuoso',['respetuoso','amable','cordial','inclusivo']],
+  ['académico',['academico','cientifico','riguroso']]
+];
+const TONE_WORDS_RE=new RegExp('^(?:'+TONE_LEX.map(x=>x[1].join('|')).join('|')+')$');
+const DOMAINS=[
+  ['moda urbana',['moda','ropa','gorra','camiseta','camisa','zapatilla','tenis','outfit','streetwear','boutique','vestido','jean']],
+  ['gastronomía',['restaurante','comida','cocina','menu','chef','postre','cafe','panaderia','receta','torta','pizza','helado']],
+  ['tecnología',['software','app','aplicacion','tecnologia','programacion','codigo','inteligencia artificial','dispositivo','celular','computador']],
+  ['salud y bienestar',['salud','medico','clinica','terapia','nutricion','ejercicio','gimnasio','fitness','bienestar']],
+  ['educación e investigación',['curso','clase','colegio','universidad','estudiante','docente','materia','examen','tarea escolar','aprendizaje','tesis','ensayo','investigacion','resumen','marco teorico','monografia','academico','bibliografia','metodologia']],
+  ['gestión empresarial y oficina',['informe','junta directiva','gerencia','gerente','reunion','acta','memorando','operaciones','equipo','empleados','recursos humanos','rrhh','proyecto','proceso','cronograma','flujo de trabajo','administrativo','gestion','estrategia empresarial','directorio']],
+  ['inmobiliaria',['apartamento','arriendo','inmueble','finca','terreno','propiedad','vivienda']],
+  ['turismo',['turismo','viaje','hotel','tour','destino','playa','excursion']],
+  ['belleza',['maquillaje','skincare','belleza','cosmetico','perfume','cabello','cuidado facial']],
+  ['música y entretenimiento',['musica','cancion','banda','concierto','evento','fiesta','podcast']],
+  ['finanzas',['finanzas','inversion','prestamo','presupuesto','contabilidad','impuestos','credito']],
+  ['servicios profesionales',['consultoria','contrato','propuesta','cliente','proyecto','reunion']],
+  ['mascotas',['mascota','perro','gato','veterinaria']],
+  ['deporte',['deporte','futbol','equipo','entrenamiento','torneo']],
+  ['marketing y ventas',['marketing','ventas','promocion','campana','publicidad','clientes','marca']]
+];
+const OBJECT_STEMS=['gorra','camiseta','camisa','vestido','ropa','zapato','zapatilla','teni','bolso','mochila','accesorio','perfume','crema','maquillaje','joya','reloj','celular','computador','portatil','libro','curso','postre','torta','comida','cafe','paquete','tour','apartamento','casa','mascota','suplemento','juguete','vela','flor','artesania','software','aplicacion','app','mueble','cuadro','planta','bicicleta','audifono','videojuego','silla','mesa','pan','pizza','helado','uniforme','tela'];
+const DELIVERABLES=[
+  {re:/\bcaptions?\b/,sing:'caption',plural:'captions',g:'m',cat:'writing'},
+  {re:/\bpublicacion(?:es)?\b|\bposts?\b/,sing:'publicación',plural:'publicaciones',g:'f',cat:'writing'},
+  {re:/\barticulos?\b/,sing:'artículo',plural:'artículos',g:'m',cat:'writing'},
+  {re:/\bcorreos?\b|\bemails?\b/,sing:'correo',plural:'correos',g:'m',cat:'writing'},
+  {re:/\bguiones?\b/,sing:'guion',plural:'guiones',g:'m',cat:'writing'},
+  {re:/\bdiscursos?\b/,sing:'discurso',plural:'discursos',g:'m',cat:'writing'},
+  {re:/\bboletines?\b|\bnewsletters?\b/,sing:'boletín',plural:'boletines',g:'m',cat:'writing'},
+  {re:/\bresenas?\b/,sing:'reseña',plural:'reseñas',g:'f',cat:'writing'},
+  {re:/\bcampanas?\b/,sing:'campaña',plural:'campañas',g:'f',cat:'work'},
+  {re:/\binformes?\b/,sing:'informe',plural:'informes',g:'m',cat:'work'},
+  {re:/\bpropuestas?\b/,sing:'propuesta',plural:'propuestas',g:'f',cat:'work'},
+  {re:/\bplanes?\b/,sing:'plan',plural:'planes',g:'m',cat:'work'},
+  {re:/\bresumen(?:es)?\b/,sing:'resumen',plural:'resúmenes',g:'m',cat:'learning'},
+  {re:/\bexplicacion(?:es)?\b/,sing:'explicación',plural:'explicaciones',g:'f',cat:'learning'},
+  {re:/\blistas?\b/,sing:'lista',plural:'listas',g:'f',cat:'writing'},
+  {re:/\bideas?\b/,sing:'idea',plural:'ideas',g:'f',cat:'writing'},
+  {re:/\blogotipos?\b|\blogos?\b/,sing:'logotipo',plural:'logotipos',g:'m',cat:'images'},
+  {re:/\bimagen(?:es)?\b|\bfotos?\b|\brenders?\b|\bilustracion(?:es)?\b|\bportadas?\b|\bbanners?\b|\bposters?\b/,sing:'imagen',plural:'imágenes',g:'f',cat:'images'},
+  {re:/\bpresentacion(?:es)?\b|\bdiapositivas?\b/,sing:'presentación',plural:'presentaciones',g:'f',cat:'work'},
+  {re:/\bcodigo\b|\bscript\b|\bprograma\b/,sing:'código',plural:'códigos',g:'m',cat:'general'},
+  {re:/\bejercicios?\b/,sing:'ejercicio',plural:'ejercicios',g:'m',cat:'learning'},
+  {re:/\btraduccion(?:es)?\b/,sing:'traducción',plural:'traducciones',g:'f',cat:'writing'},
+  {re:/\bcurriculum\b|\bcv\b/,sing:'currículum',plural:'currículums',g:'m',cat:'work'},
+  {re:/\bdescripcion(?:es)?\b/,sing:'descripción',plural:'descripciones',g:'f',cat:'writing'}
+];
+const SHAPES={
+  caption:'Texto continuo de pocas líneas, con una idea por frase.',
+  'publicación':'Publicación con gancho inicial, desarrollo breve y cierre claro.',
+  'artículo':'Artículo con título, introducción, secciones con subtítulos y cierre.',
+  correo:'Correo con asunto, saludo, cuerpo breve y cierre con una sola petición.',
+  guion:'Guion por escenas, con encabezados y acciones o diálogos.',
+  discurso:'Discurso con apertura, desarrollo y cierre que se pueda leer en voz alta.',
+  'boletín':'Boletín con asunto, introducción breve y secciones cortas.',
+  'reseña':'Reseña con contexto, valoración y recomendación final.',
+  'campaña':'Campaña con objetivo, público, mensajes y canales.',
+  informe:'Informe con resumen inicial, secciones numeradas y conclusión.',
+  propuesta:'Propuesta con problema, solución, alcance y condiciones.',
+  plan:'Plan con fases numeradas, actividades y responsables.',
+  'resumen':'Resumen en párrafos breves con las ideas principales al inicio.',
+  'explicación':'Explicación paso a paso con un ejemplo concreto.',
+  lista:'Lista numerada, una idea por línea.',
+  idea:'Lista numerada de ideas, una por línea.',
+  logotipo:'Descripción del logotipo: concepto, formas, tipografía y colores.',
+  imagen:'Descripción visual en un párrafo: sujeto, composición, luz, estilo y formato.',
+  'presentación':'Diapositivas con título y de tres a cinco puntos por lámina.',
+  'código':'Código completo y ejecutable, con comentarios breves.',
+  ejercicio:'Enunciado, desarrollo y respuesta separada.',
+  'traducción':'Texto traducido con el mismo orden y sentido del original.',
+  'currículum':'Currículum en secciones: perfil, experiencia, formación y habilidades.',
+  descripción:'Descripción ordenada de lo esencial a lo accesorio.',
+  texto:'Texto organizado en párrafos breves con títulos cuando ayuden a leer.',
+  documento:'Documento con título, secciones y cierre.',
+  respuesta:'Respuesta directa primero y luego el detalle.'
+};
+const GENERIC_UNITS=['opciones','versiones','variantes','alternativas','propuestas','ejemplos','ideas'];
+
+/* ---------- Detectores ---------- */
+function negatedAt(str,index){
+  const pre=plain(str.slice(Math.max(0,index-30),index));
+  return /(?:^|\s)(?:no|sin|nunca|nada de|que no sea|que no suene|que no quede)(?:\s+(?:tan|muy|ser|sea|suene|quede|use|usar|incluya)){0,3}\s*$/.test(pre);
+}
+function findChannel(text){
+  const low=plain(text);
+  for(const c of CHANNELS){if(c.re.test(low))return c}
+  return null;
+}
+function findAudience(raw){
+  const low=plain(raw);
+  const re=/\b(gente|publico|audiencia|clientes?|compradores?|jovenes?|adolescentes?|adultos?|ninos?|ninas?|estudiantes?|profesionales?|empresas?|emprendedores?|turistas?|mujeres|hombres|mamas?|padres?|docentes?|vecinos?)\b/g;
+  let m;
+  while((m=re.exec(low))){
+    let i=m.index;
+    const pre=low.slice(Math.max(0,i-30),i);
+    if(/(?:conseguir|atraer|ganar|buscar|busco|aumentar|mas|para)\s+(?:mas\s+)?$/.test(pre)&&/conseguir|atraer|ganar|buscar|busco|aumentar/.test(pre))continue;
+    const tail0=low.slice(i);
+    const link=tail0.match(/^(publico(?:\s+objetivo)?|audiencia|gente)\s+(?:es|son)\s+/);
+    if(link)i+=link[0].length;
+    const tail=raw.slice(i);
+    const cut=tail.search(/[.,;:\n!?]/);
+    const end=cut>0?i+cut:Math.min(raw.length,i+56);
+    let phrase=tidy(raw.slice(i,end));
+    phrase=tidy(phrase.replace(/^(a|al|de|del|para|los|las|el|la|es|son)\s+/i,''));
+    const w=phrase.split(/\s+/);
+    if(w.length>7)phrase=w.slice(0,7).join(' ');
+    if(phrase.length>=3)return phrase;
+  }
+  return '';
+}
+function findProduct(text){
+  const low=' '+plain(text)+' ';
+  for(const stem of OBJECT_STEMS){
+    const re=new RegExp('\\b'+stem+'(?:s|es)?\\b');
+    const m=low.match(re);
+    if(m)return m[0];
+  }
+  return '';
+}
+function findPrice(raw){
+  const re=/(?:\$|COP|USD|EUR|€)\s?\d[\d.,]*|\b\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?\b|\b\d[\d.,]*\s?(?:mil|k|pesos|cop|dolares|usd|euros?|eur)\b/gi;
+  let m;
+  while((m=re.exec(raw))){
+    const value=tidy(m[0]);
+    const win=raw.slice(Math.max(0,m.index-28),m.index+m[0].length+18);
+    const looksMoney=/(?:\$|cop|usd|eur|€|pesos|dolares|euros|precio|vale|cuesta|promocion|oferta)/i.test(win)||/\ba\s*$/i.test(raw.slice(Math.max(0,m.index-4),m.index));
+    if(looksMoney)return value;
+  }
+  return '';
+}
+function findPlace(raw){
+  const re=/\b(?:en|desde|hacia|para)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}(?:\s+(?:de|del|la|las|el|los)\s+[A-Za-zÁÉÍÓÚÑáéíóúñ]{2,}){0,2})/g;
+  let m;
+  const skip=/^(Instagram|TikTok|Facebook|WhatsApp|YouTube|LinkedIn|Twitter|Prompta|Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)$/i;
+  while((m=re.exec(raw))){
+    const c=tidy(m[1]);
+    if(skip.test(c))continue;
+    return c;
+  }
+  return '';
+}
+function findDeadline(raw){
+  const m=raw.match(/\b(?:antes del?|para el|hasta el|entrega el|plazo[^.,;]{0,10})\s+([^.,;]{3,40})/i);
+  if(m)return tidy(m[1]);
+  const alt=raw.match(/\b(hoy|mañana|pasado mañana|esta semana|la próxima semana|fin de mes)\b/i);
+  return alt?tidy(alt[1]):'';
+}
+function findBrand(raw){
+  const m=raw.match(/\b(?:marca|negocio|tienda|empresa)\s+(?:llamada|de nombre|:)?\s*([A-ZÁÉÍÓÚÑ][\wáéíóúñ]{2,})/);
+  return m?tidy(m[1]):'';
+}
+function findRole(raw){
+  const m=raw.match(/\b(?:act[uú]a|act[uú]e|eres|seas)\s+como\s+(?:un|una)?\s*([^.,;]{3,70})/i);
+  return m?tidy(m[1]):'';
+}
+function findGoal(text){
+  const p=plain(text);
+  if(/\b(vender|venta|vendas|venderlas|venderlos|vende)\b/.test(p))return 'vender';
+  let m=p.match(/\b(?:conseguir|atraer|ganar)\s+(?:mas\s+)?(clientes|seguidores|ventas|suscriptores)\b/);
+  if(m)return 'conseguir '+m[1];
+  if(/\b(promocionar|promocion|publicitar|difundir|dar a conocer|lanzar)\b/.test(p))return 'dar a conocer';
+  if(/\b(informar|comunicar|anunciar|avisar)\b/.test(p))return 'informar';
+  if(/\b(ensenar|educar|explicar|aprender)\b/.test(p))return 'enseñar';
+  if(/\bcomparar\b/.test(p))return 'comparar';
+  if(/\b(convencer|persuadir)\b/.test(p))return 'convencer';
+  if(/\bposicionar\b/.test(p))return 'posicionar';
+  return '';
+}
+function findQuantity(raw){
+  const low=plain(raw);
+  const words={un:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10};
+  const m=low.match(/\b(\d{1,2}|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\s+(opciones|versiones|variantes|alternativas|propuestas|ejemplos|ideas|captions|publicaciones|articulos|correos|imagenes|logos|logotipos|pasos|preguntas|ejercicios)\b/);
+  if(!m)return null;
+  const n=words[m[1]]||parseInt(m[1],10);
+  if(!n||n<1||n>20)return null;
+  const unit=m[2];
+  const generic=GENERIC_UNITS.indexOf(unit)>=0;
+  if(n===1&&!generic)return null;
+  return {n,unit,unitG:/(ejemplos|articulos|correos|pasos|ejercicios|captions|logos|logotipos)/.test(unit)?'m':'f'};
+}
+function findDeliverable(raw,category){
+  const low=plain(raw);
+  for(const d of DELIVERABLES){
+    if(d.re.test(low))return {sing:d.sing,plural:d.plural,g:d.g,cat:d.cat};
+  }
+  const cat=category==='general'?'general':category;
+  const fallback={images:{sing:'imagen',plural:'imágenes',g:'f'},writing:{sing:'texto',plural:'textos',g:'m'},learning:{sing:'explicación',plural:'explicaciones',g:'f'},work:{sing:'documento',plural:'documentos',g:'m'},general:{sing:'texto',plural:'textos',g:'m'}}[cat]||{sing:'texto',plural:'textos',g:'m'};
+  return Object.assign({cat:cat},fallback);
+}
+function findTopic(raw,deliverable){
+  const low=plain(raw);
+  const m=low.match(/\b(?:sobre|acerca de|trata de|habla de)\s+([^.,;:]{3,60})/);
+  let start,topic;
+  if(m){
+    start=m.index+m[0].length-m[1].length;
+    topic=tidy(raw.substr(start,m[1].length));
+  }else{
+    const m2=low.match(/\bpara\s+((?:la|el|los|las|mi|mis|tu|tus|su|sus)\s+[^.,;:]{3,50})/);
+    if(!m2)return '';
+    start=m2.index+m2[0].length-m2[1].length;
+    topic=tidy(raw.substr(start,m2[1].length));
+  }
+  if(wordCount(topic)<1)return '';
+  if(/^(lunes|martes|miercoles|jueves|viernes|sabado|domingo|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/.test(plain(topic)))return '';
+  if(findChannel(topic))return '';
+  if(deliverable&&plain(topic).indexOf(plain(deliverable.sing))===0)return '';
+  return topic;
+}
+function findTone(raw){
+  const low=plain(raw);
+  const tones=[],avoid=[];
+  TONE_LEX.forEach(([label,words])=>{
+    for(const w of words){
+      const re=new RegExp('(^|[^a-z0-9])'+w+'([^a-z0-9]|$)','g');
+      let m,hit=false,neg=false;
+      while((m=re.exec(low))){
+        if(negatedAt(low,m.index+ (m[1]?m[1].length:0)))neg=true;else hit=true;
+        if(re.lastIndex===m.index)re.lastIndex++;
+      }
+      if(hit&&tones.indexOf(label)<0)tones.push(label);
+      else if(!hit&&neg&&avoid.indexOf(label)<0)avoid.push(label);
+    }
+  });
+  return {tones,avoid};
+}
+function findConstraints(raw){
+  const out=[];
+  const add=s=>{
+    const t=endDot(capFirst(tidy(s)));
+    if(t&&plain(t).length>6&&out.map(plain).indexOf(plain(t))<0)out.push(t);
+  };
+  const low=plain(raw);
+  /* Se busca sobre el texto sin tildes (misma longitud) y se recorta el
+     segmento original para no perder mayúsculas ni acentos. */
+  const each=(re,fn)=>{
+    const rx=new RegExp(re.source,'g');
+    let m;
+    while((m=rx.exec(low))){
+      const seg=raw.substr(m.index,m[0].length);
+      fn(seg,m);
+      if(rx.lastIndex===m.index)rx.lastIndex++;
+    }
+  };
+  each(/\bno\s+(?:uses?|usar|incluyas?|incluir|menciones?|mencionar|pongas?|poner|hables?\s+de|escribas?|escribir|digas?|decir|repitas?)\s+[^.,;]{2,70}/,seg=>add(seg));
+  each(/\bevita(?:r)?\s+[^.,;]{3,70}/,seg=>add(seg));
+  each(/\bsin\s+(?:emojis?|hashtags?|exclamaciones?|signos|numeros|tecnicismos)/,seg=>add(seg));
+  each(/\bsolo\s+(?:incluye|usa|menciona)\s+[^.,;]{3,60}/,seg=>add(seg));
+  each(/\bno\s+(?:tan|muy)\s+[a-z]{3,20}/,seg=>add('Evita el tono '+seg.replace(/^no\s+(?:tan|muy)\s+/i,'')));
+  return uniqueBy(out,plain).slice(0,5);
+}
+function unitWord(u){
+  const map={linea:'línea',lineas:'líneas',palabra:'palabra',palabras:'palabras',caracter:'carácter',caracteres:'caracteres',parrafo:'párrafo',parrafos:'párrafos',oracion:'oración',oraciones:'oraciones',diapositiva:'diapositiva',diapositivas:'diapositivas',minuto:'minuto',minutos:'minutos',segundo:'segundo',segundos:'segundos'};
+  return map[plain(u)]||plain(u);
+}
+function findShape(raw){
+  const low=' '+plain(raw)+' ';
+  const shape=[];
+  const says=(re)=>re.test(low);
+  const negSays=(re)=>new RegExp('(?:sin|no usar|sin usar|nada de|no incluyas?)\\s+'+re.source).test(low);
+  if(says(/\btabla\b/)&&!negSays(/tabla/))shape.push('Presenta la información en una tabla.');
+  else if(says(/\bvinetas?\b|\bbullets?\b|\blista\b/)&&!negSays(/lista|vinetas?/))shape.push('Usa una lista con viñetas.');
+  if(says(/\bpasos?\b|\bprocedimiento\b/))shape.push('Ordénalo en pasos numerados.');
+  if(says(/\bemojis?\b/)&&!negSays(/emojis?/))shape.push('Incluye emojis cuando aporten al mensaje.');
+  if(says(/\bhashtags?\b/)&&!negSays(/hashtags?/))shape.push('Cierra con hashtags relevantes.');
+  if((says(/\bcta\b/)||says(/llamado a la accion/))&&!shape.some(x=>/llamado/.test(x)))shape.push('Incluye un llamado a la acción final.');
+  let length='';
+  const UNITS='palabras?|caracteres?|lineas?|parrafos?|oraciones?|diapositivas?|minutos?|segundos?';
+  let m=low.match(new RegExp('(?:maximo|max\\.?|hasta|no mas de)\\s+(\\d{1,4})\\s+('+UNITS+')'));
+  if(m)length='Extensión: máximo '+m[1]+' '+unitWord(m[2])+'.';
+  else{
+    m=low.match(new RegExp('(\\d{1,4})\\s+('+UNITS+')'));
+    if(m)length='Extensión: '+m[1]+' '+unitWord(m[2])+'.';
+    else if(/\b(breve|corto|conciso)\b/.test(low))length='Extensión: breve.';
+    else if(/\b(extenso|detallado|profundo|completo)\b/.test(low))length='Extensión: detallada.';
+  }
+  return {shape,length};
+}
+const REQUEST_START=/^(quiero|quisiera|necesito|me gustaria|me gustaria que|ayudame|ayuda me|busco|estoy buscando|hazme|haz|redacta|redactame|crea|creame|escribe|escribeme|disena|genera|elabora|explica|explicame|analiza|compara|resume|traduce|dame|prepara|arma|construye|desarrolla|haz un|haz una)\b/;
+function extractFacts(raw,info){
+  const out=[];
+  const styleOnly=s=>{
+    const p=plain(s);
+    if(/^(?:un\s+)?(?:tono|estilo)\b/.test(p))return true;
+    if(/^(?:no\s+tan|no\s+muy|que\s+no\s+sea|sin\s+ser|mas\s+que)\b/.test(p))return true;
+    if(wordCount(s)>6)return false;
+    const stop=['y','o','de','del','la','el','los','las','un','una','muy','tan','no','que','sea','suene','quede','tono','estilo','con','sin','para','en','al'];
+    const words=p.replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w&&stop.indexOf(w)<0);
+    return words.length>0&&words.every(w=>TONE_WORDS_RE.test(w));
+  };
+  sentences(raw).forEach(s=>{
+    s.split(/,\s+|\s+y\s+/i).forEach(chunk=>{
+      let c=tidy(chunk);
+      if(c.length<8)return;
+      const p=plain(c);
+      if(REQUEST_START.test(p))return;
+      if(/^(hola|buenas|hey|gracias|por favor|buenos dias|buenas tardes)\b/.test(p))return;
+      if(/[?¿]/.test(c))return;
+      if(/^(sin|evita|maximo|minimo|hasta|solo|unicamente)\b/.test(p))return;
+      if(/^no\s+(?:uses?|incluyas?|menciones?|pongas?|hables|escribas|digas|repitas|sea|suene|quede)\b/.test(p))return;
+      if(/\b(?:maximo|hasta)\s+\d+\s+(?:palabras?|lineas?|caracteres?|oraciones?)/.test(p))return;
+      if(styleOnly(c))return;
+      if(info.audience&&info.audience.length>=8&&p.indexOf(plain(info.audience))>=0)return;
+      if(/^(te paso|te doy|aqui esta|te comparto|ten en cuenta|nota:|contexto:)/.test(p)){
+        const idx=c.indexOf(':');
+        if(idx>0){const rest=tidy(c.slice(idx+1));if(rest.length>8)out.push({text:rest})}
+        return;
+      }
+      if(info.deliverable&&p.indexOf(plain(info.deliverable.sing))===0)return;
+      let hits=0;
+      if(info.product&&p.indexOf(plain(info.product))>=0)hits++;
+      if(info.price&&p.indexOf(plain(info.price))>=0)hits++;
+      if(info.place&&p.indexOf(plain(info.place))>=0)hits++;
+      if(info.channel&&p.indexOf(plain(info.channel.label))>=0)hits++;
+      if(hits>=2)return;
+      if(wordCount(c)<3)return;
+      out.push({text:c});
+    });
+  });
+  return uniqueBy(out,x=>plain(x.text)).slice(0,6);
+}
+function detectCategory(text,chosen){
+  if(chosen&&chosen!=='auto')return {category:chosen,confident:true};
+  const low=' '+plain(text)+' ';
+  const sets={
+    images:['imagen','foto','ilustracion','logo','logotipo','portada','banner','poster','diseno grafico','render','mockup','estilo visual','dibujo','arte'],
+    writing:['redacta','escribe','texto','articulo','blog','caption','copy','publicacion','post','correo','email','guion','newsletter','historia','descripcion','resena','mensaje'],
+    learning:['explica','explicacion','aprende','aprender','estudia','estudio','investigacion','resumen','tesis','ensayo','curso','clase','compara','analisis','analiza','fuentes','bibliografia','examen'],
+    work:['informe','propuesta','plan','proyecto','presentacion','diapositivas','estrategia','presupuesto','cliente','reunion','negocio','ventas','marketing','campana','proceso','manual','contrato','curriculum']
+  };
+  let best='general',score=0;
+  Object.keys(sets).forEach(k=>{
+    const n=sets[k].reduce((acc,w)=>acc+(low.indexOf(' '+w)>=0?1:0),0);
+    if(n>score){score=n;best=k}
+  });
+  return {category:best,confident:score>0};
+}
+function findDomain(text){
+  const low=plain(text);
+  let best='',score=0;
+  const isStudy = /(tesis|ensayo|resumen|estudio|investigacion|academico|monografia|clase|universidad|tarea escolar)/.test(low);
+  const isOffice = /(informe|junta directiva|gerente|gerencia|reunion|acta|memorando|operaciones|recursos humanos|rrhh)/.test(low);
+
+  DOMAINS.forEach(([name,words])=>{
+    let n=words.reduce((acc,w)=>acc+(new RegExp('\\b'+w).test(low)?1:0),0);
+    if(name==='gestión empresarial y oficina' && isOffice) n+=2;
+    if(name==='educación e investigación' && isStudy) n+=2;
+    if(n>score){score=n;best=name}
+  });
+  return best;
+}
+
+/* ---------- Análisis ---------- */
+function article(del){return del.g==='f'?'la':'el'}
+function indef(del){return del.g==='f'?'una':'un'}
+function artPhrase(a){return article(a.deliverable)+' '+a.deliverable.sing+(a.product?' de '+a.product:'')}
+function delPhrase(a){return (a.deliverable.g==='f'?'de la ':'del ')+a.deliverable.sing+(a.product?' de '+a.product:'')}
+
+function analyze(text,chosen){
+  const raw=String(text||'').trim();
+  const sents=sentences(raw);
+  const dc=detectCategory(raw,chosen);
+  const info={
+    raw,sents,category:dc.category,confident:dc.confident,domain:findDomain(raw),
+    channel:null,audience:'',product:'',price:'',place:'',deadline:'',brand:'',topic:'',
+    tones:[],avoidTones:[],constraints:[],facts:[],deliverable:null,quantity:null,
+    explicitRole:'',goal:'',hasQuestionTask:false,shapes:[],lengthSpec:'',lengthNote:'',
+    toneNote:'',language:'',extraFacts:[],extraConstraints:[],drop:[],variants:false
+  };
+  info.channel=findChannel(raw);
+  info.audience=findAudience(raw);
+  info.product=findProduct(raw);
+  info.price=findPrice(raw);
+  info.place=findPlace(raw);
+  info.deadline=findDeadline(raw);
+  info.brand=findBrand(raw);
+  const tone=findTone(raw);
+  info.tones=tone.tones;
+  info.avoidTones=tone.avoid;
+  info.constraints=findConstraints(raw);
+  info.deliverable=findDeliverable(raw,info.category);
+  if(info.category==='general'&&info.deliverable.cat!=='general')info.category=info.deliverable.cat;
+  info.topic=findTopic(raw,info.deliverable);
+  info.facts=extractFacts(raw,info);
+  info.quantity=findQuantity(raw);
+  info.explicitRole=findRole(raw);
+  info.goal=findGoal(raw);
+  const shape=findShape(raw);
+  info.shapes=shape.shape;
+  info.lengthSpec=shape.length;
+  const first=sents[0]||'';
+  info.hasQuestionTask=(first.length<220&&/[\?]/.test(first)&&/\b(que|cual|cuales|como|cuando|donde|quien|cuanto|cuanta|por que|para que)\b/.test(plain(first)))||/^\s*[¿]/.test(raw);
+  return info;
+}
+
+/* ---------- Construcción de bloques ---------- */
+function buildRole(a){
+  if(a.explicitRole)return 'Actúa como '+a.explicitRole+'.';
+  const dom=a.domain;
+  if(a.category==='images')return 'Actúa como director de arte'+(dom?' especializado en '+dom:'')+'.';
+  if(a.category==='writing')return 'Actúa como copywriter'+(dom?' especializado en '+dom:'')+'.';
+  if(a.category==='learning')return 'Actúa como docente'+(dom?' especializado en '+dom:'')+'.';
+  if(a.category==='work')return 'Actúa como consultor'+(dom?' de '+dom:'')+'.';
+  if(dom)return 'Actúa como especialista en '+dom+'.';
+  return '';
+}
+function buildTask(a){
+  if(a.hasQuestionTask){
+    let s='Responde la pregunta principal del texto con una explicación razonada';
+    if(a.audience)s+=', pensada para '+a.audience;
+    s+='. Usa solo los datos del contexto y señala lo que habría que verificar.';
+    return s;
+  }
+  const verb={images:'Diseña',writing:'Redacta',learning:'Explica',work:'Elabora',general:'Desarrolla'}[a.category]||'Desarrolla';
+  const del=a.deliverable||{sing:'texto',g:'m'};
+  let head;
+  if(a.quantity){
+    const generic=GENERIC_UNITS.indexOf(a.quantity.unit)>=0;
+    head=a.quantity.n+' '+a.quantity.unit+(generic?' de '+del.sing:'');
+  }else{
+    head=indef(del)+' '+del.sing;
+  }
+  if(a.product)head+=(a.category==='images'?' de ':' sobre ')+a.product;
+  else if(a.topic)head+=' sobre '+a.topic;
+  let s=verb+' '+head;
+  if(a.channel)s+=' para '+a.channel.inPhrase;
+  if(a.audience)s+=', pensado para '+lowerFirst(firstClause(a.audience));
+  s+='.';
+  if(a.goal)s+=' El objetivo es '+lowerFirst(tidy(a.goal).replace(/\.$/,''))+'.';
+  if(a.variants)s+=' Entrega varias versiones para comparar.';
+  s+=' Usa solo los datos del contexto y no añadas hechos que no aparezcan allí.';
+  return s;
+}
+function buildContext(a){
+  const out=[],seen=[];
+  const blocked=t=>a.drop.some(d=>d&&plain(t).indexOf(plain(d))>=0);
+  const push=(label,text)=>{
+    if(!text)return;
+    if(blocked(text))return;
+    const t=endDot(text);
+    if(!t)return;
+    const p=plain(t).replace(/\.$/,'');
+    if(seen.indexOf(p)>=0)return;
+    for(const s of seen){if(s.length>10&&s.indexOf(p)>=0)return}
+    seen.push(p);
+    out.push(label?'• '+label+': '+t:'• '+t);
+  };
+  if(a.product)push('Producto',a.product);
+  if(a.price)push('Precio',a.price);
+  if(a.audience)push('Público',a.audience);
+  if(a.channel)push('Canal',a.channel.label);
+  if(a.place)push('Lugar',a.place);
+  if(a.deadline)push('Plazo',a.deadline);
+  if(a.brand)push('Marca',a.brand);
+  a.extraFacts.forEach(f=>push(f.label,f.text));
+  a.facts.forEach(f=>push('',f.text));
+  return out.slice(0,8);
+}
+function buildTone(a){
+  const parts=[];
+  if(a.toneNote)parts.push('Tono '+lowerFirst(tidy(a.toneNote).replace(/\.$/,''))+'.');
+  else if(a.tones.length)parts.push('Tono '+joinList(a.tones)+'.');
+  if(a.avoidTones.length)parts.push('Evita el tono '+joinList(a.avoidTones)+'.');
+  if(a.audience)parts.push('Escribe para este público: '+lowerFirst(firstClause(a.audience))+'.');
+  if(!parts.length)return '';
+  parts.push('Mantén el mismo registro de principio a fin.');
+  return parts.join(' ');
+}
+function buildFormat(a){
+  const parts=[];
+  const shapes=a.shapes.slice();
+  if(!shapes.length){
+    if(a.hasQuestionTask)shapes.push(SHAPES.respuesta);
+    else{
+      const key=a.deliverable?a.deliverable.sing:'texto';
+      shapes.push(SHAPES[key]||SHAPES.texto);
+    }
+  }
+  parts.push(...shapes);
+  if(a.lengthNote)parts.push('Extensión: '+tidy(a.lengthNote)+'.');
+  else if(a.lengthSpec)parts.push(a.lengthSpec);
+  if(a.channel&&a.channel.social&&!parts.some(x=>/llamado a la acción/.test(x)))parts.push('Incluye un gancho en la primera línea y un llamado a la acción al final.');
+  return uniqueBy(parts,plain).join(' ');
+}
+function buildConstraints(a){
+  const out=['No inventes datos, cifras, marcas, fechas ni fuentes: usa solo la información del contexto.'];
+  a.constraints.concat(a.extraConstraints).forEach(c=>{
+    if(!c)return;
+    if(a.avoidTones.length&&/^evita el tono\b/i.test(c))return;
+    out.push(endDot(c));
+  });
+  if(a.language)out.push('Escribe en '+a.language+'.');
+  else out.push('Escribe en español y conserva los nombres propios tal como aparecen.');
+  out.push('Entrega solo el contenido pedido, sin explicar el proceso ni añadir notas.');
+  return uniqueBy(out,plain);
+}
+function buildPrompt(a){
+  const blocks=[];
+  const role=buildRole(a);
+  if(role)blocks.push({key:'rol',label:BLOCK_LABELS.rol,lines:[role]});
+  blocks.push({key:'tarea',label:BLOCK_LABELS.tarea,lines:[buildTask(a)]});
+  const ctx=buildContext(a);
+  if(ctx.length)blocks.push({key:'contexto',label:BLOCK_LABELS.contexto,lines:ctx});
+  const tone=buildTone(a);
+  if(tone)blocks.push({key:'tono',label:BLOCK_LABELS.tono,lines:[tone]});
+  const fmt=buildFormat(a);
+  if(fmt)blocks.push({key:'formato',label:BLOCK_LABELS.formato,lines:[fmt]});
+  blocks.push({key:'restricciones',label:BLOCK_LABELS.restricciones,lines:buildConstraints(a)});
+  return blocks;
+}
+
+/* ---------- Preguntas de aclaración ---------- */
+function isCommercial(a){
+  if(a.category==='learning')return false;
+  if(a.domain==='educación')return false;
+  const p=plain(a.raw);
+  if(/tesis|ensayo|resumen|estudio|investigacion|academico|monografia|clase|universidad|colegio|examen|tarea escolar/.test(p))return false;
+  return /(vender|venta|precio|producto|tienda|oferta|promocion|catalogo|servicio)/.test(p);
+}
+function missingData(a){
+  const p=plain(a.raw),miss=[];
+  if(!isCommercial(a))return miss;
+  if(!a.price)miss.push('precio');
+  if(a.product&&!/presentacion|tamano|modelo|color|material|medida|empaque|talla/.test(p))miss.push('presentación');
+  if(!/envio|entrega|domicilio|recoger|despacho/.test(p))miss.push('envío');
+  if(!/garantia|cambio|devolucion/.test(p))miss.push('garantía');
+  return miss.slice(0,3);
+}
+function buildQuestions(a,level){
+  const count=level==='guided'?4:8;
+  const pool=[],used=new Set();
+  const add=(key,slot,label,text)=>{
+    if(!text||used.has(key))return;
+    const t=tidy(text);
+    if(!t)return;
+    used.add(key);
+    pool.push({key,slot,label,text:t});
+  };
+  const D=artPhrase(a);
+  const P=a.product?' de '+a.product:'';
+  if(!a.goal){
+    if(a.category==='learning')add('objetivo','tarea','Objetivo','¿Qué debe poder explicar o resolver quien lea '+D+' al terminar?');
+    else if(a.category==='work')add('objetivo','tarea','Objetivo','¿Qué decisión debe permitir '+D+' al leerlo?');
+    else if(a.category==='images')add('objetivo','tarea','Objetivo','¿Para qué se va a usar '+D+' (una campaña, una publicación o la identidad de la marca)?');
+    else add('objetivo','tarea','Objetivo','¿Cuál es el objetivo principal '+delPhrase(a)+': vender, informar, enseñar o conseguir seguidores?');
+  }
+  if(!a.audience){
+    const who=a.category==='work'?'¿Quién va a leer '+D+' y qué sabe ya del tema?'
+      :a.category==='learning'?'¿Quién va a estudiar '+D+' y qué nivel previo tiene?'
+      :a.category==='images'?'¿A quién debe atraer '+D+' y qué debe transmitir?'
+      :'¿A quién está dirigido '+D+' (edad, intereses o tipo de cliente)?';
+    add('publico','contexto','Público',who);
+  }
+  const miss=(a.category==='writing'||a.category==='general')?missingData(a):[];
+  if(miss.length)add('datos','contexto','Datos','¿Qué datos de '+joinList(miss)+' debe incluir '+D+'?');
+  else if(a.category==='work')add('datos','contexto','Datos','¿Qué cifras o comparaciones debe incluir '+D+' (periodo, metas, variaciones)?');
+  else if(a.category==='learning')add('datos','contexto','Datos','¿Qué datos, fuentes o ejemplos concretos debe incluir '+D+'?');
+  else if(a.category==='images')add('datos','contexto','Datos','¿Qué elementos deben aparecer en '+D+' y cuáles no?');
+  else if(!a.facts.length&&!a.product)add('datos','contexto','Datos','¿Qué datos concretos sobre el tema debe incluir '+D+'?');
+  if(!a.tones.length&&!a.toneNote)add('tono','tono','Tono','¿Qué tono debe tener '+D+': formal, cercano, técnico o informal?');
+  if(!a.lengthSpec&&!a.lengthNote)add('extension','formato','Extensión','¿Qué extensión máxima debe tener '+D+' (palabras, líneas o diapositivas)?');
+  if(!a.constraints.length)add('restricciones','restricciones','Restricción','¿Qué debe evitar '+D+' (promesas, palabras concretas o temas sensibles)?');
+  if(!a.channel){
+    const where=a.category==='work'?'¿Se entrega como documento, presentación o correo?'
+      :a.category==='learning'?'¿Es para clase presencial, guía escrita o material de estudio?'
+      :a.category==='images'?'¿Dónde se va a publicar '+D+' (redes, catálogo, web o impresión)?'
+      :'¿Dónde se va a usar '+D+' (Instagram, un correo, un documento o una página web)?';
+    add('canal','contexto','Canal',where);
+  }
+  if(!a.deadline)add('plazo','contexto','Plazo','¿Para cuándo lo necesitas y qué fecha o vigencia debe mencionar '+D+'?');
+  if(!a.brand)add('marca','contexto','Marca','¿Hay alguna marca, nombre o identidad que deba mantenerse tal cual?');
+  if(a.category==='learning')add('fuentes','restricciones','Fuentes','¿Qué fuentes o nivel de rigor se exige: citas, bibliografía o datos verificables?');
+  add('variantes','tarea','Variantes','¿Quieres una sola versión final o varias para comparar?');
+  const fallbacks=[
+    ['detalle','contexto','Detalle','¿Qué detalle'+P+' no puede faltar en '+D+'?'],
+    ['evitar','restricciones','Evitar','¿Qué error o cliché'+(a.product?' al hablar de '+a.product:'')+' quieres evitar?'],
+    ['condiciones','contexto','Condición','¿Hay alguna condición real'+P+' (disponibilidad, requisitos, límites) que deba reflejarse?'],
+    ['revision','contexto','Revisión','¿Quién va a revisar '+D+' antes de usarlo?'],
+    ['palabra','restricciones','Texto fijo','¿Qué palabra o frase exacta debe aparecer tal cual?'],
+    ['parte','formato','Prioridad','¿Qué parte '+delPhrase(a)+' importa más: el inicio, el cierre o los datos?'],
+    ['uso','contexto','Uso','¿Qué uso le vas a dar a '+D+' después?'],
+    ['diferenciar','contexto','Diferenciación','¿Qué debe diferenciar '+D+' de lo que ya existe sobre el tema?']
+  ];
+  for(const f of fallbacks){
+    if(pool.length>=count)break;
+    add(f[0],f[1],f[2],f[3]);
+  }
+  return pool.slice(0,count);
+}
+
+/* ---------- Integración de respuestas ---------- */
+function cleanAnswer(value){
+  if(value==null)return '';
+  const t=tidy(String(value)).replace(/^["'«»]+|["'«»]+$/g,'');
+  if(!t)return '';
+  if(/^__DONTKNOW__$/.test(t))return '';
+  return t.length>600?t.slice(0,600):t;
+}
+function cloneAnalysis(a){
+  return Object.assign({},a,{
+    tones:a.tones.slice(),avoidTones:a.avoidTones.slice(),constraints:a.constraints.slice(),
+    facts:a.facts.map(f=>Object.assign({},f)),extraFacts:a.extraFacts.map(f=>Object.assign({},f)),
+    extraConstraints:a.extraConstraints.slice(),shapes:a.shapes.slice(),drop:a.drop.slice()
+  });
+}
+function labelFor(text,fallback){
+  const p=plain(text);
+  if(/garantia|cambio|devolucion/.test(p))return 'Garantía';
+  if(/envio|entrega|domicilio|despacho/.test(p))return 'Envío';
+  if(/precio|cuesta|vale|cop|pesos|dolares/.test(p))return 'Precio';
+  if(/presentacion|tamano|color|material|talla|modelo/.test(p))return 'Presentación';
+  if(/fecha|plazo|antes del|vence/.test(p))return 'Plazo';
+  if(/marca|nombre/.test(p))return 'Marca';
+  if(/publico|cliente|audiencia|joven|adulto|edad/.test(p))return 'Público';
+  return fallback;
+}
+function mergeAnswers(base,qs,answers){
+  const a=cloneAnalysis(base);
+  (qs||[]).forEach((q,i)=>{
+    const ans=cleanAnswer((answers||[])[i]);
+    if(!ans)return;
+    switch(q.key){
+      case 'objetivo':
+        a.goal=ans.replace(/^que\s+/i,'').replace(/\.$/,'');
+        a.extraFacts.push({label:'Objetivo',text:ans});
+        break;
+      case 'cantidad':{
+        const q2=findQuantity(ans);
+        if(q2)a.quantity=q2;
+        a.extraFacts.push({label:'Cantidad',text:ans});
+        break;
+      }
+      case 'publico':
+        a.audience=tidy(ans).replace(/^(?:a|al|para|dirigido a|dirigida a)\s+/i,'');
+        break;
+      case 'canal':{
+        const c=findChannel(ans);
+        a.channel=c||{label:tidy(ans),inPhrase:tidy(ans),social:false};
+        a.extraFacts.push({label:'Canal',text:ans});
+        break;
+      }
+      case 'tono':
+        a.toneNote=ans;
+        break;
+      case 'extension':
+        a.lengthNote=ans;
+        break;
+      case 'restricciones':
+        a.extraConstraints.push(ans);
+        break;
+      case 'fuentes':
+        a.extraConstraints.push('Fuentes: '+ans);
+        break;
+      case 'variantes':
+        if(/^s[ií]|varias|varios|opciones|compara/i.test(ans))a.variants=true;
+        a.extraFacts.push({label:'Variantes',text:ans});
+        break;
+      case 'plazo':
+        a.extraFacts.push({label:'Plazo',text:ans});
+        break;
+      case 'marca':
+        a.extraFacts.push({label:'Marca',text:ans});
+        break;
+      default:
+        a.extraFacts.push({label:labelFor(ans,q.label||'Detalle'),text:ans});
+    }
+  });
+  return a;
+}
+
+/* ---------- Ajustes locales ---------- */
+function applyRefine(base,note){
+  const a=cloneAnalysis(base);
+  const p=plain(note);
+  let matched=false;
+  const dropMatch=note.match(/\b(?:quita|quitar|elimina|eliminar|borra|borrar|saca|sacar)\s+(?:la|el|las|los)?\s*([^.,;]{2,60})/i);
+  if(dropMatch){
+    let term=tidy(dropMatch[1])
+      .replace(/^(?:la|las|el|los)?\s*(?:palabra|palabras|término|termino|frase|texto)\s*/i,'')
+      .replace(/^["'«»“”]|["'«»“”]$/g,'');
+    term=tidy(term)||tidy(dropMatch[1]);
+    const hit=x=>plain(x).indexOf(plain(term))>=0;
+    a.drop.push(term);
+    a.facts=a.facts.filter(f=>!hit(f.text));
+    a.extraFacts=a.extraFacts.filter(f=>!hit(f.text));
+    a.constraints=a.constraints.filter(c=>!hit(c));
+    a.extraConstraints=a.extraConstraints.filter(c=>!hit(c));
+    matched=true;
+  }
+  if(/(mas corto|mas breve|mas conciso|menos palabras|acorta|reduce|resume)/.test(p)){
+    a.lengthNote='la mitad de lo indicado, sin perder los datos del contexto';
+    matched=true;
+  }else if(/(mas largo|mas extenso|mas detalle|amplia|desarrolla mas)/.test(p)){
+    a.lengthNote='más desarrollada, con un ejemplo o detalle adicional por idea';
+    matched=true;
+  }
+  const toneTo=note.match(/(?:cambia|cambiar|pon|poner)\s+(?:el\s+)?(?:tono|estilo)\s+(?:a|en)\s+([^.,;]{2,60})/i);
+  if(toneTo){
+    a.toneNote=tidy(toneTo[1]);
+    matched=true;
+  }else{
+    const toneMore=p.match(/(?:tono|estilo)[^.,;]{0,20}?(mas|menos)\s+(formal|informal|tecnico|juvenil|cercano|serio|divertido|elegante|directo|calido|profesional|sencillo)/);
+    if(toneMore){
+      const adj={tecnico:'técnico',calido:'cálido'}[toneMore[2]]||toneMore[2];
+      a.toneNote=(toneMore[1]==='menos'?'menos ':'más ')+adj;
+      matched=true;
+    }
+  }
+  const addMatch=p.match(/\b(?:anade|anadir|agrega|agregar|incluye|incluir|sumale|sumar)\s+(?:que\s+)?[^.;]{3,140}/);
+  if(addMatch){
+    const seg=note.substr(addMatch.index,addMatch[0].length);
+    const content=tidy(seg.replace(/^\S+\s+(?:que\s+)?/i,''));
+    if(content&&!/^(?:un|una|unos|unas)?\s*(?:bloque|seccion)/.test(plain(content))){
+      a.extraFacts.push({label:'Añadido',text:content});
+      matched=true;
+    }
+  }
+  const lang=p.match(/\b(?:en|al)\s+(ingles|portugues|frances|aleman|italiano)\b/);
+  if(lang){
+    a.language={ingles:'inglés',portugues:'portugués',frances:'francés',aleman:'alemán',italiano:'italiano'}[lang[1]];
+    matched=true;
+  }
+  const noBit=p.match(/\b(?:sin|no uses|evita)\s+(emojis?|hashtags?|exclamaciones?|signos de exclamacion)/);
+  if(noBit){
+    a.extraConstraints.push('Sin '+noBit[1]);
+    a.shapes=a.shapes.filter(x=>!/emojis|hashtags/i.test(x));
+    matched=true;
+  }
+  if(/\b(?:con|usa|incluye)\s+emojis?\b/.test(p)&&!noBit){
+    if(!a.shapes.some(x=>/emojis/i.test(x)))a.shapes.push('Incluye emojis cuando aporten al mensaje.');
+    matched=true;
+  }
+  if(/(mas opciones|otra opcion|varias opciones|dos versiones|tres versiones)/.test(p)){
+    a.variants=true;
+    if(!a.quantity)a.quantity={n:3,unit:'versiones',unitG:'f'};
+    matched=true;
+  }
+  if(!matched)a.extraConstraints.push('Ajuste solicitado: '+tidy(note));
+  return {analysis:a,matched};
+}
+
+/* ---------- Composición y utilidades compartidas ---------- */
+function blockBody(block){return (block.lines||[]).join('\n').replace(/\s+$/,'').replace(/^\n+/,'')}
+function composeBlocks(blocks){
+  return (blocks||[]).map(block=>{
+    const body=blockBody(block);
+    if(!block.key)return body;
+    const label=BLOCK_LABELS[block.key]||block.label||'';
+    if(!body)return label+':';
+    const lines=body.split('\n');
+    const first=lines[0];
+    const rest=lines.slice(1).join('\n').replace(/\s+$/,'');
+    if(/^([•\-*]|\d+[.)])\s*/.test(first))return label+':\n'+body;
+    return label+': '+first+(rest.trim()?'\n'+rest:'');
+  }).join('\n\n');
+}
+/* ===== MOTOR FIN ===== */
+
+/* ==========================================================================
+   CONFIGURACIÓN Y CLIENTE DE PROVEEDORES DE IA (Groq, OpenRouter, DeepSeek)
+   ========================================================================== */
+const PROVIDERS = {
+  groq: {
+    name: 'Groq',
+    url: 'https://api.groq.com/openai/v1/chat/completions',
+    defaultModel: 'qwen/qwen3.8-27b',
+    models: ['qwen/qwen3.8-27b', 'openai/gpt-oss-120b', 'allam-2-7b', 'llama-3.3-70b-versatile'],
+    helpUrl: 'https://console.groq.com/keys',
+    helpText: 'Obtén tu clave gratis en console.groq.com/keys'
+  },
+  openrouter: {
+    name: 'OpenRouter',
+    url: 'https://openrouter.ai/api/v1/chat/completions',
+    defaultModel: 'meta-llama/llama-3.3-70b-instruct',
+    models: ['meta-llama/llama-3.3-70b-instruct', 'deepseek/deepseek-chat', 'google/gemini-2.0-flash-exp:free'],
+    headers: {
+      'HTTP-Referer': typeof window !== 'undefined' ? window.location.origin : '',
+      'X-Title': 'Prompta'
+    },
+    helpUrl: 'https://openrouter.ai/keys',
+    helpText: 'Obtén tu clave en openrouter.ai/keys'
+  },
+  deepseek: {
+    name: 'DeepSeek',
+    url: 'https://api.deepseek.com/chat/completions',
+    defaultModel: 'deepseek-chat',
+    models: ['deepseek-chat', 'deepseek-reasoner'],
+    helpUrl: 'https://platform.deepseek.com/api_keys',
+    helpText: 'Obtén tu clave en platform.deepseek.com/api_keys'
+  }
+};
+
+function getConfig() {
+  const globalCfg = (typeof window !== 'undefined' && window.PROMPTA_CONFIG) || {};
+  let stored = null;
+  try {
+    const raw = localStorage.getItem('prompta_api_config');
+    if (raw) stored = JSON.parse(raw);
+  } catch (_) {}
+
+  const provider = (stored && stored.provider) || globalCfg.provider || 'groq';
+  const meta = PROVIDERS[provider] || PROVIDERS.groq;
+  const apiKey = (stored && stored.apiKey !== undefined ? stored.apiKey : (globalCfg.apiKey || '')).trim();
+  const model = (stored && stored.model) || globalCfg.model || meta.defaultModel;
+  const url = (stored && stored.baseUrl) || globalCfg.baseUrl || meta.url;
+
+  return { provider, apiKey, model, url, meta };
+}
+
+function saveConfig(cfg) {
+  try {
+    localStorage.setItem('prompta_api_config', JSON.stringify(cfg));
+  } catch (_) {}
+  updateApiBadge();
+}
+
+function isModelReady() {
+  const cfg = getConfig();
+  if (cfg.url && (cfg.url.includes('api/generate.php') || cfg.url.endsWith('generate.php'))) return true;
+  return Boolean(cfg.apiKey && cfg.apiKey.length > 5 && !cfg.apiKey.includes('TU_API_KEY'));
+}
+
+async function runModel(prompt, maxTokens = 1500) {
+  const cfg = getConfig();
+  if (!isModelReady()) {
+    throw Object.assign(new Error('Falta configurar la clave de API en config.js o en Configurar API.'), { code: 'E_NO_KEY' });
+  }
+
+  const isProxy = Boolean(cfg.url && (cfg.url.includes('api/generate.php') || cfg.url.endsWith('generate.php')));
+  const headers = {
+    'Content-Type': 'application/json'
+  };
+  if (!isProxy && cfg.apiKey) {
+    headers['Authorization'] = 'Bearer ' + cfg.apiKey;
+  }
+  if (!isProxy && cfg.meta && cfg.meta.headers) {
+    Object.assign(headers, cfg.meta.headers);
+  }
+
+  state.controller = new AbortController();
+
+  let response;
+  try {
+    response = await fetch(cfg.url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        model: cfg.model,
+        messages: [
+          {
+            role: 'system',
+            content: 'Eres especialista senior en ingeniería de prompts. Tu función es estructurar y optimizar prompts para otras IAs en español. Tienes terminantemente prohibido asumir variables comerciales (precios, envíos, garantías) en solicitudes académicas, educativas o administrativas. Respeta siempre el dominio real del usuario y elimina toda fricción o preguntas artificiales innecesarias.'
+          },
+          {
+            role: 'user',
+            content: prompt
+          }
+        ],
+        temperature: 0.7,
+        max_tokens: maxTokens
+      }),
+      signal: state.controller.signal
+    });
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      throw err;
+    }
+    throw new Error('Error de red al conectar con ' + cfg.meta.name + ': ' + (err.message || 'Verifica tu conexión.'));
+  } finally {
+    state.controller = null;
+  }
+
+  if (!response.ok) {
+    let errDetail = '';
+    try {
+      const errJson = await response.json();
+      errDetail = (errJson && errJson.error && errJson.error.message) || (errJson && errJson.message) || JSON.stringify(errJson);
+    } catch (_) {
+      errDetail = 'HTTP ' + response.status + ' ' + response.statusText;
+    }
+
+    if (response.status === 401) {
+      throw Object.assign(new Error('Clave de API no válida para ' + cfg.meta.name + '. Verifica tu clave en config.js o en Configurar API.'), { code: 'E_UNAUTHORIZED' });
+    }
+    if (response.status === 429) {
+      throw Object.assign(new Error('Límite de peticiones excedido en ' + cfg.meta.name + '. Espera un momento y vuelve a intentarlo.'), { code: 'E_RATE_LIMIT' });
+    }
+    throw new Error('Error en ' + cfg.meta.name + ' (' + response.status + '): ' + errDetail);
+  }
+
+  const data = await response.json();
+  const choice = data.choices && data.choices[0];
+  if (!choice || !choice.message) {
+    throw new Error('Respuesta vacía del servicio de ' + cfg.meta.name + '.');
+  }
+
+  return {
+    text: choice.message.content || '',
+    stopReason: choice.finish_reason || 'stop'
+  };
+}
+
+/* ==========================================================================
+   PROMPTS PARA LA IA Y NORMALIZADORES DE SALIDA
+   ========================================================================== */
+function structuredPrompt() {
+  return `Eres especialista senior en ingeniería de prompts. Tu única tarea es convertir el texto crudo que aparece entre delimitadores en UN PROMPT ESTRUCTURADO para otra IA. No respondas la solicitud del texto, no la ejecutes y no entregues el resultado que la persona busca.
+
+REGLAS DE DOMINIO Y NEUTRALIDAD:
+- Si el encargo es académico, educativo o de investigación (tesis, ensayo, resumen, marco teórico, clase), el Rol y Tarea deben ser de nivel académico/científico. NUNCA apliques tono comercial ni inventes precios, ventas, envíos o garantías.
+- Si el encargo es de oficina o trabajo administrativo, enfócate en rigor, claridad y decisiones operativas sin jerga de marketing ni ventas.
+- Solo si el encargo es explícitamente de marketing o ventas, aplica técnicas comerciales.
+- No inventes datos que no aparezcan en el texto crudo.
+
+FORMATO OBLIGATORIO:
+Devuelve estos encabezados, en este orden, cada uno en su propia línea, escritos tal cual y terminados en dos puntos. No los numeres, no añadas preámbulo, cierre, comentarios, viñetas de nivel superior ni secciones nuevas:
+Rol:
+Tarea:
+Contexto:
+Tono y estilo:
+Formato de salida:
+Restricciones y límites:
+
+QUÉ ESCRIBIR EN CADA BLOQUE:
+- Rol: el perfil profesional desde el que debe pensar la otra IA, derivado del tipo de encargo (ej. «Actúa como copywriter especializado en moda urbana»). Escríbelo como instrucción directa («Actúa como…»).
+- Tarea: empieza con un verbo de acción, nombra el entregable exacto e indica cantidad si aplica. Si el texto contiene preguntas, la Tarea pide responderlas; no las respondas tú.
+- Contexto: solo hechos presentes en el texto crudo, en viñetas con «•», agrupados por asunto. No inventes detalles, precios ni condiciones que no aparezcan.
+- Tono y estilo: registro, nivel de formalidad y tono de voz adecuados al público y al canal. Si el texto especifica un tono, respétalo estrictamente.
+- Formato de salida: estructura física del entregable (secciones, párrafos, viñetas, tabla, longitud máxima).
+- Restricciones y límites: reglas negativas explícitas (lo que NO debe hacer, palabras prohibidas, límites de extensión, advertencia de no inventar datos).
+
+Escribe en español con redacción impecable y precisa.
+
+<TEXTO_CRUDO>
+` + state.idea + `
+</TEXTO_CRUDO>` + (state.activeTemplate ? `\n\n<PLANTILLA_APLICADA>\nNombre: ` + state.activeTemplate.name + `\nContexto a incluir en Contexto:\n` + state.activeTemplate.context + `\nTono a incluir en Tono y estilo:\n` + state.activeTemplate.tone + (state.activeTemplate.role ? `\nRol sugerido: ` + state.activeTemplate.role : '') + `\nREGLA: Incorpora obligatoriamente este contexto y tono en los bloques correspondientes.\n</PLANTILLA_APLICADA>` : '');
+}
+
+function contextualQuestionPrompt(count) {
+  const blockFocus = state.level === 'guided'
+    ? 'Prioriza solo los 1 a 3 vacíos más indispensables entre: Tarea (objetivo real y entregable), Contexto (metodología, fuentes o datos clave) y Formato (extensión o estructura).'
+    : 'Cubre los aspectos más relevantes sin saturar: Tarea, Contexto (hechos, metodología o fuentes), Formato y Restricciones principales.';
+
+  return `Tu única tarea es formular preguntas de aclaración estrictamente necesarias (entre 1 y ` + count + ` preguntas, MÁXIMO ` + count + `) para mejorar un prompt que una persona redactó en lenguaje natural.
+
+` + blockFocus + `
+
+REGLAS CRÍTICAS OBLIGATORIAS:
+- PREGUNTAS DINÁMICAS Y SIN RELLENO: No fuerces preguntas artificiales. Si la solicitud inicial ya es clara y detallada, formula únicamente 1 o 2 preguntas indispensables. NUNCA inventes preguntas forzadas ni de relleno sólo para cumplir una cuota.
+- REGLA DE DOMINIO ACADÉMICO / OFICINA / PERSONAL: Si la solicitud es académica, investigativa, de estudio (tesis, ensayo, resumen, informe académico, clase) o de oficina/personal, ESTÁ ESTRICTAMENTE PROHIBIDO preguntar por precios, ventas, métodos de envío, entrega, compras o garantías comerciales. Pregunta exclusivamente por objetivos de aprendizaje, metodología, fuentes, enfoque conceptual o público lector.
+- Si la solicitud es explícitamente comercial o de ventas, enfócate en la propuesta de valor, público objetivo y canal de comunicación.
+- No preguntes sobre inteligencia artificial, modelos ni tokens.
+- Redacta cada pregunta en segunda persona singular («¿A qué público va dirigido?», «¿Qué fuentes o metodología debes seguir?»).
+
+FORMATO OBLIGATORIO DE RESPUESTA:
+Devuelve ÚNICAMENTE un objeto JSON válido con esta forma exacta, sin texto antes ni después, sin explicaciones ni markdown:
+{"questions":["Pregunta 1","Pregunta 2",...]}
+
+<SOLICITUD>
+` + state.idea + `
+</SOLICITUD>`;
+}
+
+function finalPromptRequest() {
+  const pairs = state.questions.map((q, i) => ({
+    pregunta: typeof q === 'string' ? q : (q && q.text ? q.text : ''),
+    respuesta: state.answers[i] || 'Sin respuesta: no asumir ni inventar este dato.'
+  }));
+
+  return `Eres especialista en ingeniería de prompts. Transforma la solicitud original y las aclaraciones contestadas en UN PROMPT FINAL, completo, coherente y listo para copiar en otra IA. No respondas ni ejecutes la solicitud de fondo. Entrega solo el prompt final, sin explicaciones.
+
+FORMATO OBLIGATORIO:
+Usa estos encabezados, en este orden, cada uno en su propia línea, sin numerar y sin anidar secciones nuevas:
+Rol:
+Tarea:
+Contexto:
+Tono y estilo:
+Formato de salida:
+Restricciones y límites:
+
+CONTENIDO DE CADA BLOQUE:
+- Rol: perfil profesional desde el que debe pensar la otra IA.
+- Tarea: verbo de acción, entregable exacto y cantidad si aplica.
+- Contexto: los hechos ciertos de la solicitud y de las aclaraciones, en viñetas con «•», agrupados por asunto. Integra cada respuesta dentro del bloque correspondiente; no pegues la lista de preguntas.
+- Tono y estilo: registro y público confirmado en las aclaraciones.
+- Formato de salida: estructura física del entregable, extensión y elementos obligatorios.
+- Restricciones y límites: prohibiciones, límites y advertencia de no inventar datos.
+
+<SOLICITUD_ORIGINAL>
+` + state.idea + `
+</SOLICITUD_ORIGINAL>
+
+<ACLARACIONES>
+` + JSON.stringify(pairs, null, 2) + `
+</ACLARACIONES>` + (state.activeTemplate ? `\n\n<PLANTILLA_APLICADA>\nNombre: ` + state.activeTemplate.name + `\nContexto a incluir en Contexto:\n` + state.activeTemplate.context + `\nTono a incluir en Tono y estilo:\n` + state.activeTemplate.tone + (state.activeTemplate.role ? `\nRol sugerido: ` + state.activeTemplate.role : '') + `\nREGLA: Incorpora obligatoriamente este contexto y tono en los bloques correspondientes.\n</PLANTILLA_APLICADA>` : '');
+}
+
+function parseQuestions(text, count) {
+  let raw = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  let list = null;
+  try {
+    const val = JSON.parse(raw);
+    list = Array.isArray(val) ? val : (val && val.questions);
+  } catch (_) {
+    const a = raw.indexOf('{'), b = raw.lastIndexOf('}');
+    if (a >= 0 && b > a) {
+      try {
+        const val = JSON.parse(raw.slice(a, b + 1));
+        list = Array.isArray(val) ? val : (val && val.questions);
+      } catch (__) {}
+    }
+  }
+
+  // Fallback resiliente por si la IA devolvió viñetas o líneas numeradas
+  if (!Array.isArray(list) || !list.length) {
+    const lines = raw.split('\n')
+      .map(l => l.replace(/^\s*(?:\d+[.)]|\*|-|•)\s*/, '').trim())
+      .filter(l => l.endsWith('?') || l.startsWith('¿') || l.length > 10);
+    if (lines.length >= 2) {
+      list = lines.slice(0, count);
+    }
+  }
+
+  if (!Array.isArray(list)) throw new Error('No se pudieron preparar las preguntas con la IA. Vuelve a intentarlo.');
+  const questions = list.map(x => typeof x === 'string' ? x : (x && x.question ? x.question : '')).map(x => x.trim()).filter(Boolean);
+  return questions.slice(0, count);
+}
+
+const BLOCK_ALIASES = {
+  rol: ['rol', 'rol o persona', 'persona', 'rol y persona', 'perfil', 'perfil profesional'],
+  tarea: ['tarea', 'tarea u objetivo', 'objetivo', 'encargo', 'mision', 'instruccion'],
+  contexto: ['contexto', 'contexto e informacion base', 'informacion base', 'datos', 'datos de contexto', 'contexto y datos', 'antecedentes', 'informacion del producto'],
+  tono: ['tono y estilo', 'tono', 'estilo', 'tono de voz', 'voz y tono', 'estilo y tono', 'tono, estilo y publico', 'tono y publico', 'estilo y publico'],
+  formato: ['formato de salida', 'formato', 'salida', 'formato del resultado', 'estructura de salida', 'formato y estructura', 'formato y restricciones', 'formato de salida y restricciones', 'formato y limites', 'formato de respuesta'],
+  restricciones: ['restricciones y limites', 'restricciones', 'limites', 'reglas', 'condiciones', 'restricciones y reglas', 'reglas y restricciones', 'condiciones y restricciones', 'lo que debe evitar']
+};
+const aliasIndex = (() => {
+  const map = new Map();
+  Object.keys(BLOCK_ALIASES).forEach(k => BLOCK_ALIASES[k].forEach(a => map.set(a, k)));
+  return map;
+})();
+
+function stripAccentsStr(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+function cleanHeadingName(value) {
+  return stripAccentsStr(value).toLowerCase().replace(/[`*_#>]/g, '').replace(/^\d+[.)]\s*/, '').replace(/\s+/g, ' ').replace(/^[.:;,\-–—]+/, '').replace(/[.:;,]+$/, '').trim();
+}
+function matchHeading(line) {
+  let text = String(line || '').trim();
+  if (!text || /^```/.test(text)) return null;
+  const match = text.match(/^#{1,6}\s*(.*?)(?::|$)/) || text.match(/^(?:[-•*+]|\d+[.)])\s*(.*?)(?::|$)/) || text.match(/^(.*?):/);
+  if (match) {
+    const rawHead = cleanHeadingName(match[1]);
+    if (aliasIndex.has(rawHead)) {
+      const rest = text.slice(match[0].length).trim();
+      return { key: aliasIndex.get(rawHead), rest };
+    }
+  }
+  return null;
+}
+
+function normalizePrompt(raw) {
+  const text = String(raw || '').replace(/\r\n?/g, '\n');
+  const groups = new Map();
+  let current = null;
+  text.split('\n').forEach(rawLine => {
+    const line = rawLine.replace(/\t/g, ' ').replace(/[ \t]+$/, '');
+    if (/^\s*```/.test(line)) return;
+    if (/^\s*<\/?(TEXTO_CRUDO|prompt|SOLICITUD|SOLICITUD_ORIGINAL|ACLARACIONES)>?\s*$/i.test(line)) return;
+    const head = matchHeading(line);
+    if (head) {
+      if (!groups.has(head.key)) groups.set(head.key, []);
+      current = groups.get(head.key);
+      if (head.rest) current.push(head.rest);
+      return;
+    }
+    if (current) current.push(line);
+  });
+  const blocks = [];
+  const ORDER = ['rol', 'tarea', 'contexto', 'tono', 'formato', 'restricciones'];
+  ORDER.forEach(key => {
+    if (!groups.has(key)) return;
+    const lines = groups.get(key).map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return;
+    blocks.push({ key, label: BLOCK_LABELS[key], lines });
+  });
+  return { blocks, raw: text.trim() };
+}
+
+async function applyRefineWithAi(note) {
+  const prompt = `Eres especialista en ingeniería de prompts. Modifica el siguiente prompt estructurado según la indicación de refinamiento dada por el usuario.
+
+PROMPT ACTUAL:
+` + currentText() + `
+
+INDICACIÓN DE REFINAMIENTO:
+` + note + `
+
+REGLAS OBLIGATORIAS:
+- Conserva la estructura de seis bloques (Rol, Tarea, Contexto, Tono y estilo, Formato de salida, Restricciones y límites).
+- Aplica el ajuste solicitado con precisión dentro del bloque correspondiente.
+- Devuelve únicamente el prompt estructurado con los encabezados seguidos de dos puntos, sin comentarios ni explicaciones adicionales.`;
+
+  const r = await runModel(prompt, 1600);
+  const text = (r.text || '').trim();
+  if (!text) throw new Error('No se recibió respuesta de la IA.');
+  const norm = normalizePrompt(text);
+  if (norm.blocks && norm.blocks.length >= 2) {
+    state.blocks = norm.blocks;
+    renderBlocks(norm.blocks);
+    setStatus('#resultStatus', 'Ajuste aplicado con éxito por la IA.', 'ok');
+  } else {
+    state.blocks = [{ key: '', label: '', lines: text.split('\n') }];
+    renderBlocks(state.blocks);
+    setStatus('#resultStatus', 'Ajuste aplicado.', 'ok');
+  }
+}
+
+/* ---------- Render y edición de bloques ---------- */
+function currentText(){return composeBlocks(state.blocks)}
+function validBlockCount(blocks){return (blocks||[]).filter(b=>b.key&&blockBody(b).trim()).length}
+function fitBlock(el){el.style.height='auto';el.style.height=Math.max(48,Math.min(520,el.scrollHeight+2))+'px'}
+function updateMeta(){
+  const text=currentText();
+  const wc = wordCount(text);
+  const n = validBlockCount(state.blocks);
+  const estSaved = Math.max(2, Math.min(5, Math.round(n * 0.6) + (wc > 80 ? 1 : 0)));
+  const metaSizeEl = $('#metaSize');
+  if (metaSizeEl) {
+    metaSizeEl.innerHTML = wc + ' palabras · ' + text.length + ' caracteres <span class="savings-estimate" title="Al estructurar el prompt con rol, contexto y límites, la IA no necesita hacerte preguntas de ida y vuelta para entender qué buscas.">⚡ Ahorras ~' + estSaved + ' preguntas de aclaración con este prompt</span>';
+  }
+  const structComp = $('#compareStructuredText');
+  if (structComp) structComp.textContent = text;
+  $('#metaParts').textContent=state.category==='auto'?'Área: automática':'Área: '+categoryLabel();
+  if(state.level==='basic'){
+    $('#metaMode').textContent='Básico · '+n+' bloque'+(n===1?'':'s');
+    $('#resultBadge').textContent='Básico · '+n+' bloque'+(n===1?'':'s');
+  }
+}
+function renderBlocks(blocks){
+  const host=$('#promptBlocks');
+  host.innerHTML='';
+  blocks.forEach(block=>{
+    const wrap=document.createElement('div');
+    wrap.className='pblock';
+    const label=block.key?(BLOCK_LABELS[block.key]||block.label||''):'';
+    if(label){const head=document.createElement('h3');head.className='pblockhead';head.textContent=label;wrap.appendChild(head)}
+    const area=document.createElement('textarea');
+    area.className='pblockbody';
+    area.rows=2;
+    area.spellcheck=true;
+    area.value=blockBody(block);
+    area.setAttribute('aria-label',label||'Contenido del bloque');
+    area.addEventListener('input',()=>{block.lines=area.value.split('\n');fitBlock(area);updateMeta()});
+    wrap.appendChild(area);
+    host.appendChild(wrap);
+  });
+  $$('.pblockbody').forEach(fitBlock);
+  requestAnimationFrame(()=>$$('.pblockbody').forEach(fitBlock));
+  updateMeta();
+}
+
+/* ---------- Flujo ---------- */
+function categoryLabel(){return ({images:'creación de imágenes',writing:'redacción',learning:'aprendizaje o investigación',work:'tarea de trabajo'})[state.category]||'determinada por el propio texto'}
+function modeLabel(){return state.level==='guided'?'Guiado':'Avanzado'}
+function show(which){
+  state.phase=which;
+  document.body.dataset.view=which;
+  $('#start').classList.toggle('hidden',which!=='start');
+  $('#chat').classList.toggle('hidden',which!=='chat');
+  $('#result').classList.toggle('hidden',which!=='result');
+  if(which==='start')window.scrollTo({top:0,behavior:'smooth'});else goPanel();
+  if(which==='chat'&&!$('#chat').classList.contains('hidden')&&$('#answer').offsetParent)$('#answer').focus();
+}
+function selectedLevel(level){state.level=level;$$('.mode').forEach(b=>{const yes=b.dataset.level===level;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes))})}
+function selectedCategory(v){state.category=v;$$('.chip').forEach(b=>{const yes=b.dataset.category===v;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes))})}
+$$('.mode').forEach(b=>b.addEventListener('click',()=>selectedLevel(b.dataset.level)));
+$$('.chip').forEach(b=>b.addEventListener('click',()=>selectedCategory(b.dataset.category)));
+function setStatus(id,text,kind=''){const el=$(id);if(!el)return;el.textContent=text;el.className='status'+(kind?' '+kind:'')}
+function panelOffset(){const el=$('#app');return Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-76)}
+function goPanel(){const root=document.documentElement;const prev=root.style.scrollBehavior;root.style.scrollBehavior='auto';window.scrollTo({top:panelOffset(),behavior:'auto'});root.style.scrollBehavior=prev}
+
+function renderQuestion(){
+  const count=state.questions.length;
+  const q=state.questions[state.index];
+  const qText = typeof q === 'string' ? q : (q && q.text ? q.text : String(q || ''));
+  $('#progress').textContent='Pregunta '+(state.index+1)+' de '+count+' · '+modeLabel();
+  $('#rawSummary').textContent=state.idea;
+  $('#questionText').textContent=qText;
+  $('#answer').value='';
+  $('#chatError').classList.add('hidden');
+  $('#questionWrap').classList.remove('hidden');
+  setStatus('#chatStatus','');
+  show('chat');
+}
+function renderResult(kind,blocks){
+  if (state.activeTemplate) {
+    applyTemplateToBlocks(blocks, state.activeTemplate);
+  }
+  state.blocks=blocks;
+  const basic=kind==='basic';
+  $('#backResult').textContent=basic?'← Volver a la solicitud':'← Volver a las preguntas';
+  $('#originalBox').classList.toggle('hidden',!basic);
+  $('#originalBox').open=false;
+  $('#originalText').textContent=basic?state.idea:'';
+
+  // Actualizar vista comparativa Antes vs Después
+  const origComp = $('#compareOriginalText');
+  if (origComp) origComp.textContent = state.idea || 'Sin texto inicial.';
+  const structComp = $('#compareStructuredText');
+  if (structComp) structComp.textContent = composeBlocks(blocks);
+
+  $('#resultTitle').textContent=basic?'Tu prompt estructurado':'Tu prompt final';
+  $('#resultDesc').textContent=basic?'Revisa y edita cada bloque antes de copiar el prompt.':'Tus respuestas están integradas en los bloques. Revísalo antes de copiarlo.';
+  $('#refinePanel').classList.add('hidden');
+  $('#refineInput').value='';
+  if ($('#saveTemplatePanel')) $('#saveTemplatePanel').classList.add('hidden');
+  if ($('#openInAiWrap')) $('#openInAiWrap').classList.add('hidden');
+  $('#metaMode').classList.toggle('hidden',basic);
+  if(!basic){
+    $('#metaMode').textContent=modeLabel()+' · '+state.questions.length+' preguntas';
+    $('#resultBadge').textContent='Prompt final · '+modeLabel();
+  }
+  show('result');
+  renderBlocks(blocks);
+  requestAnimationFrame(goPanel);
+  setStatus('#resultStatus','Prompt listo para copiar.','ok');
+}
+
+async function begin(forceLocal = false){
+  state.idea=$('#idea').value.trim();
+  if(!state.idea){setStatus('#startStatus','Escribe tu solicitud para continuar.','error');$('#idea').focus();return}
+  if(wordCount(state.idea)<3){setStatus('#startStatus','Añade un poco más de detalle: qué necesitas y para quién.','error');$('#idea').focus();return}
+  setStatus('#startStatus','');
+  $('#answerBtn').textContent='Continuar';
+
+  const ready = !forceLocal && isModelReady();
+  state.engineMode = ready ? 'ai' : 'local';
+
+  if (!ready && !forceLocal) {
+    const statusEl = $('#startStatus');
+    statusEl.innerHTML = '⚠️ No se ha detectado una API Key activa en <code>config.js</code>. <a href="javascript:void(0)" id="openConfigFromStatus" style="color:var(--accent);font-weight:600;text-decoration:underline">Configura tu API Key aquí</a> o <a href="javascript:void(0)" id="useLocalFromStatus" style="color:var(--accent-deep);font-weight:600;text-decoration:underline">continúa con el motor local</a>.';
+    statusEl.className = 'status error';
+    const linkCfg = document.getElementById('openConfigFromStatus');
+    if (linkCfg) linkCfg.onclick = openConfigModal;
+    const linkLocal = document.getElementById('useLocalFromStatus');
+    if (linkLocal) linkLocal.onclick = () => begin(true);
+    return;
+  }
+
+  if (ready) {
+    if (state.level === 'basic') {
+      state.phase = 'working';
+      setStatus('#startStatus', 'Generando prompt estructurado con IA…', 'working');
+      $('#startBtn').disabled = true;
+      try {
+        const r = await runModel(structuredPrompt(), 1400);
+        const text = (r.text || '').trim();
+        if (!text) throw new Error('No se recibió respuesta de la IA. Vuelve a intentarlo.');
+        const norm = normalizePrompt(text);
+        if (norm.blocks.length < 2) {
+          throw Object.assign(new Error('E_STRUCTURE'), { count: norm.blocks.length });
+        }
+        renderResult('basic', norm.blocks);
+        if (r.stopReason === 'max_tokens') {
+          setStatus('#resultStatus', 'El resultado puede estar incompleto (límite de tokens). Revísalo antes de copiarlo.', 'error');
+        }
+      } catch (e) {
+        if (e && e.message === 'E_STRUCTURE') {
+          setStatus('#startStatus', 'La IA devolvió una estructura incompleta. Vuelve a intentar generar el prompt.', 'error');
+        } else {
+          setStatus('#startStatus', e.message || 'Error al conectar con la IA.', 'error');
+        }
+      } finally {
+        $('#startBtn').disabled = false;
+        state.controller = null;
+      }
+      return;
+    }
+
+    state.questions = [];
+    state.answers = [];
+    state.index = 0;
+    // Cantidad dinámica de preguntas según nivel y claridad del texto
+    let count = state.level === 'guided' ? 3 : 5;
+    if (wordCount(state.idea) > 28) {
+      count = state.level === 'guided' ? 2 : 3;
+    } else if (wordCount(state.idea) < 10) {
+      count = state.level === 'guided' ? 4 : 6;
+    }
+    show('chat');
+    $('#rawSummary').textContent = state.idea;
+    $('#questionWrap').classList.add('hidden');
+    setStatus('#chatStatus', 'Preparando preguntas de aclaración con IA…', 'working');
+    $('#chatError').classList.add('hidden');
+    try {
+      const r = await runModel(contextualQuestionPrompt(count), 1200);
+      state.questions = parseQuestions(r.text, count);
+      renderQuestion();
+    } catch (e) {
+      $('#chatError').textContent = e.message || 'Error al preparar las preguntas con IA.';
+      $('#chatError').classList.remove('hidden');
+      setStatus('#chatStatus', 'Ocurrió un error con el servicio de IA.', 'error');
+    }
+    return;
+  }
+
+  // Fallback offline (motor determinista)
+  const a = analyze(state.idea, state.category);
+  state.analysis = a;
+  state.current = a;
+  if (state.level === 'basic') {
+    state.questions = [];
+    state.answers = [];
+    renderResult('basic', buildPrompt(a));
+    return;
+  }
+  const qPool = buildQuestions(a, state.level);
+  let needed = state.level === 'guided' ? 3 : 6;
+  if (wordCount(state.idea) > 28) {
+    needed = state.level === 'guided' ? 2 : 4;
+  }
+  state.questions = qPool.slice(0, Math.min(qPool.length, needed));
+  state.answers = [];
+  state.index = 0;
+  renderQuestion();
+}
+
+function submitAnswer(value){
+  const answer=typeof value==='string'?value:$('#answer').value.trim();
+  if(!answer&&typeof value!=='string'){
+    setStatus('#chatStatus','Escribe una respuesta o usa «No tengo ese dato» u «Omitir».','error');
+    $('#answer').focus();
+    return;
+  }
+  state.answers[state.index]=answer;
+  state.index++;
+  if(state.index<state.questions.length){renderQuestion();return}
+  finishPrompt();
+}
+
+async function finishPrompt(){
+  show('chat');
+  $('#questionWrap').classList.add('hidden');
+  $('#chatError').classList.add('hidden');
+
+  if (state.engineMode === 'ai' && isModelReady()) {
+    setStatus('#chatStatus', 'Integrando tus respuestas y redactando el prompt final con IA…', 'working');
+    try {
+      const r = await runModel(finalPromptRequest(), 1600);
+      const text = (r.text || '').trim();
+      if (!text) throw new Error('No se recibió respuesta de la IA. Vuelve a intentarlo.');
+      const norm = normalizePrompt(text);
+      let blocks = norm.blocks;
+      let warn = '';
+      if (!blocks.length) {
+        blocks = [{ key: '', label: '', lines: text.split('\n') }];
+        warn = 'No se reconoció la estructura del prompt. Revisa el texto antes de copiarlo.';
+      } else if (blocks.length < 3) {
+        warn = 'El resultado contiene ' + blocks.length + ' de 6 bloques. Revísalo antes de copiarlo.';
+      }
+      renderResult('final', blocks);
+      if (warn) setStatus('#resultStatus', warn, 'error');
+      else if (r.stopReason === 'max_tokens') setStatus('#resultStatus', 'El resultado puede estar incompleto. Revísalo antes de copiarlo.', 'error');
+    } catch (e) {
+      $('#chatError').textContent = e.message || 'Error al generar el prompt final.';
+      $('#chatError').classList.remove('hidden');
+      setStatus('#chatStatus', 'No se pudo completar la generación. Inténtalo de nuevo.', 'error');
+      $('#questionWrap').classList.remove('hidden');
+      $('#progress').textContent = 'Aclaraciones completas';
+      $('#answerBtn').textContent = 'Reintentar';
+      $('#answerBtn').onclick = finishPrompt;
+    }
+    return;
+  }
+
+  // Motor Local
+  setStatus('#chatStatus', '');
+  const merged = mergeAnswers(state.analysis, state.questions, state.answers);
+  state.current = merged;
+  renderResult('final', buildPrompt(merged));
+}
+
+$('#startBtn').addEventListener('click', () => begin(false));
+$('#answerBtn').addEventListener('click', () => submitAnswer());
+$('#answer').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submitAnswer(); } });
+$('#dontKnowBtn').addEventListener('click', () => submitAnswer('__DONTKNOW__'));
+$('#skipBtn').addEventListener('click', () => submitAnswer(''));
+function finishWithWhatWeHave() {
+  const curVal = $('#answer') ? $('#answer').value.trim() : '';
+  if (curVal) {
+    state.answers[state.index] = curVal;
+  }
+  finishPrompt();
+}
+const finishWithCurrentBtn = $('#finishWithCurrentBtn');
+if (finishWithCurrentBtn) finishWithCurrentBtn.addEventListener('click', finishWithWhatWeHave);
+const finishNowBtn = $('#finishNowBtn');
+if (finishNowBtn) finishNowBtn.addEventListener('click', finishWithWhatWeHave);
+const jumpToResultBtn = $('#jumpToResultBtn');
+if (jumpToResultBtn) jumpToResultBtn.addEventListener('click', finishWithWhatWeHave);
+$('#backStart').addEventListener('click', () => { state.controller?.abort(); show('start'); });
+$('#backResult').addEventListener('click', () => {
+  if (state.level === 'basic') show('start');
+  else { state.index = Math.max(0, state.questions.length - 1); renderQuestion(); }
+});
+window.addEventListener('resize', () => { if (!$('#result').classList.contains('hidden')) $$('.pblockbody').forEach(fitBlock); });
+
+/* ---------- Copiar ---------- */
+let copyFallback=null;
+const copyLabelOrig=$('#copyBtn').textContent;
+function clearCopyFallback(){if(copyFallback){copyFallback.remove();copyFallback=null}}
+function selectPrompt(){
+  clearCopyFallback();
+  const area=document.createElement('textarea');
+  area.value=currentText();
+  area.setAttribute('readonly','');
+  area.style.position='fixed';
+  area.style.top='-2000px';
+  area.style.left='0';
+  area.style.width='20px';
+  area.style.height='20px';
+  document.body.appendChild(area);
+  area.focus({preventScroll:true});
+  area.select();
+  area.setSelectionRange(0,area.value.length);
+  copyFallback=area;
+  return area;
+}
+function copyLegacy(text){
+  const active=document.activeElement;
+  const sel=window.getSelection?window.getSelection():null;
+  const ranges=[];
+  if(sel){for(let i=0;i<sel.rangeCount;i++)ranges.push(sel.getRangeAt(i))}
+  const area=document.createElement('textarea');
+  area.value=text;
+  area.setAttribute('readonly','');
+  area.setAttribute('aria-hidden','true');
+  area.tabIndex=-1;
+  area.style.cssText='position:fixed;top:0;left:-9999px;opacity:0;pointer-events:none';
+  document.body.appendChild(area);
+  area.focus({preventScroll:true});
+  area.select();
+  area.setSelectionRange(0,text.length);
+  let ok=false;
+  try{ok=document.execCommand('copy')===true}catch(_){ok=false}
+  area.remove();
+  if(sel){sel.removeAllRanges();ranges.forEach(function(r){try{sel.addRange(r)}catch(_){}}) }
+  if(active&&typeof active.focus==='function'){try{active.focus({preventScroll:true})}catch(_){}}
+  return ok;
+}
+function copyFlash(ok){
+  const btn=$('#copyBtn');
+  if(!btn)return;
+  btn.textContent=ok?'Copiado':'No se pudo copiar';
+  clearTimeout(copyFlash.t);
+  copyFlash.t=setTimeout(function(){btn.textContent=copyLabelOrig},1800);
+}
+async function copyPrompt(){
+  const text=currentText();
+  if(!String(text||'').trim()){setStatus('#resultStatus','Aún no hay un prompt para copiar.','error');return}
+  clearCopyFallback();
+  let ok=false;
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+    try{await navigator.clipboard.writeText(text);ok=true}catch(_){ok=false}
+  }
+  if(!ok)ok=copyLegacy(text);
+  if(ok){
+    copyFlash(true);
+    setStatus('#resultStatus','Prompt copiado al portapapeles.','ok');
+    const openAiWrap = $('#openInAiWrap');
+    if (openAiWrap) {
+      openAiWrap.classList.remove('hidden');
+    }
+  }else{
+    selectPrompt();
+    copyFlash(false);
+    setStatus('#resultStatus','No se pudo copiar automáticamente. El texto quedó seleccionado: cópialo manualmente.','error');
+  }
+}
+$('#copyBtn').addEventListener('click',copyPrompt);
+['#openChatGptBtn', '#openClaudeBtn', '#openDeepSeekBtn', '#openGeminiBtn'].forEach(id => {
+  const el = $(id);
+  if (el) {
+    el.addEventListener('click', () => {
+      const text = currentText();
+      if (String(text || '').trim()) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).catch(() => {});
+        } else {
+          copyLegacy(text);
+        }
+      }
+    });
+  }
+});
+$('#refineToggle').addEventListener('click',()=>$('#refinePanel').classList.toggle('hidden'));
+$('#cancelRefine').addEventListener('click',()=>$('#refinePanel').classList.add('hidden'));
+$('#applyRefine').addEventListener('click', async () => {
+  const note = $('#refineInput').value.trim();
+  if (!note) { setStatus('#resultStatus', 'Indica el ajuste que quieres aplicar.', 'error'); return; }
+
+  if (state.engineMode === 'ai' && isModelReady()) {
+    try {
+      setStatus('#resultStatus', 'Aplicando ajuste con IA…', 'working');
+      $('#applyRefine').disabled = true;
+      await applyRefineWithAi(note);
+      $('#refineInput').value = '';
+      $('#refinePanel').classList.add('hidden');
+    } catch (e) {
+      setStatus('#resultStatus', e.message || 'Error al aplicar el ajuste con IA.', 'error');
+    } finally {
+      $('#applyRefine').disabled = false;
+    }
+    return;
+  }
+
+  const base = state.current || state.analysis;
+  if (!base) { setStatus('#resultStatus', 'Primero genera un prompt para poder ajustarlo.', 'error'); return; }
+  const res = applyRefine(base, note);
+  state.current = res.analysis;
+  renderBlocks(buildPrompt(res.analysis));
+  $('#refineInput').value = '';
+  $('#refinePanel').classList.add('hidden');
+  setStatus('#resultStatus', 'Ajuste aplicado. Revisa el resultado antes de copiarlo.', 'ok');
+});
+$('#newBtn').addEventListener('click',()=>{
+  state.idea='';state.questions=[];state.answers=[];state.index=0;state.blocks=[];state.analysis=null;state.current=null;
+  $('#idea').value='';$('#answer').value='';$('#refineInput').value='';$('#promptBlocks').innerHTML='';
+  $('#answerBtn').textContent='Continuar';
+  selectedCategory('auto');selectedLevel('basic');
+  setStatus('#startStatus','');setStatus('#chatStatus','');setStatus('#resultStatus','');
+  if ($('#openInAiWrap')) $('#openInAiWrap').classList.add('hidden');
+  updateTemplateUI();
+  show('start');
+});
+
+/* ==========================================================================
+   MODAL Y GESTIÓN DE CONFIGURACIÓN DE API
+   ========================================================================== */
+function openConfigModal() {
+  const cfg = getConfig();
+  const selProv = $('#cfgProvider');
+  const inpKey = $('#cfgApiKey');
+  const inpMod = $('#cfgModel');
+  if (selProv) selProv.value = cfg.provider;
+  if (inpKey) inpKey.value = cfg.apiKey;
+  if (inpMod) inpMod.value = cfg.model;
+  updateModalHelper(cfg.provider);
+  setStatus('#apiTestStatus', '');
+  const m = $('#apiModal');
+  if (m) {
+    m.classList.remove('hidden');
+    if (inpKey) inpKey.focus();
+  }
+}
+
+function closeConfigModal() {
+  const m = $('#apiModal');
+  if (m) m.classList.add('hidden');
+}
+
+function updateModalHelper(provider) {
+  const meta = PROVIDERS[provider] || PROVIDERS.groq;
+  const helperEl = $('#apiKeyHelper');
+  if (helperEl) {
+    helperEl.innerHTML = meta.helpText + ': <a href="' + meta.helpUrl + '" target="_blank" rel="noopener">' + meta.helpUrl + '</a>';
+  }
+  const modelHelperEl = $('#modelHelper');
+  if (modelHelperEl) {
+    modelHelperEl.textContent = 'Sugeridos para ' + meta.name + ': ' + meta.models.join(', ');
+  }
+  const modInput = $('#cfgModel');
+  if (modInput && (!modInput.value || !meta.models.includes(modInput.value))) {
+    modInput.value = meta.defaultModel;
+  }
+}
+
+function updateApiBadge() {
+  const cfg = getConfig();
+  const btn = $('#apiConfigBtn');
+  const txt = $('#apiStatusText');
+  if (!btn || !txt) return;
+
+  if (isModelReady()) {
+    btn.className = 'navlink config-pill active';
+    const shortModel = cfg.model.split('/').pop().slice(0, 16);
+    txt.textContent = '🟢 ' + cfg.meta.name + ' (' + shortModel + ')';
+    btn.setAttribute('title', 'Conectado a ' + cfg.meta.name + ' con modelo ' + cfg.model + '. Haz clic para cambiar.');
+  } else {
+    btn.className = 'navlink config-pill missing';
+    txt.textContent = '⚙️ Configurar API';
+    btn.setAttribute('title', 'No hay clave configurada. Haz clic para configurar tu API Key de Groq, OpenRouter o DeepSeek.');
+  }
+}
+
+async function testApiConnection() {
+  setStatus('#apiTestStatus', 'Probando conexión…', 'working');
+  const provider = ($('#cfgProvider') && $('#cfgProvider').value) || 'groq';
+  const apiKey = ($('#cfgApiKey') && $('#cfgApiKey').value.trim()) || '';
+  const model = ($('#cfgModel') && $('#cfgModel').value.trim()) || '';
+  const meta = PROVIDERS[provider] || PROVIDERS.groq;
+
+  if (!apiKey) {
+    setStatus('#apiTestStatus', 'Ingresa una clave de API antes de probar.', 'error');
+    return;
+  }
+
+  const headers = {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + apiKey
+  };
+  if (meta.headers) Object.assign(headers, meta.headers);
+
+  const t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  try {
+    const res = await fetch(meta.url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        model: model || meta.defaultModel,
+        messages: [{ role: 'user', content: 'Di OK' }],
+        max_tokens: 5,
+        temperature: 0.1
+      })
+    });
+    const dt = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0);
+    if (!res.ok) {
+      let errTxt = '';
+      try {
+        const j = await res.json();
+        errTxt = (j && j.error && j.error.message) || j.message || '';
+      } catch (_) {
+        errTxt = 'HTTP ' + res.status;
+      }
+      setStatus('#apiTestStatus', 'Error de conexión (' + res.status + '): ' + errTxt, 'error');
+      return;
+    }
+    const data = await res.json();
+    const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+    setStatus('#apiTestStatus', '✓ Conexión exitosa con ' + meta.name + ' (' + dt + 'ms). Respuesta: "' + reply.trim() + '"', 'ok');
+  } catch (err) {
+    setStatus('#apiTestStatus', 'No se pudo conectar: ' + err.message, 'error');
+  }
+}
+
+const apiBtn = $('#apiConfigBtn');
+if (apiBtn) apiBtn.addEventListener('click', openConfigModal);
+const closeBtn = $('#closeApiModal');
+if (closeBtn) closeBtn.addEventListener('click', closeConfigModal);
+const modalEl = $('#apiModal');
+if (modalEl) {
+  modalEl.addEventListener('click', e => {
+    if (e.target === modalEl) closeConfigModal();
+  });
+}
+const provSel = $('#cfgProvider');
+if (provSel) {
+  provSel.addEventListener('change', e => {
+    updateModalHelper(e.target.value);
+  });
+}
+const toggleVis = $('#toggleApiKeyVis');
+if (toggleVis) {
+  toggleVis.addEventListener('click', () => {
+    const inp = $('#cfgApiKey');
+    if (!inp) return;
+    const isPass = inp.type === 'password';
+    inp.type = isPass ? 'text' : 'password';
+    toggleVis.textContent = isPass ? 'Ocultar' : 'Mostrar';
+  });
+}
+const testBtn = $('#testApiBtn');
+if (testBtn) testBtn.addEventListener('click', testApiConnection);
+const saveBtn = $('#saveApiBtn');
+if (saveBtn) {
+  saveBtn.addEventListener('click', () => {
+    const provider = ($('#cfgProvider') && $('#cfgProvider').value) || 'groq';
+    const apiKey = ($('#cfgApiKey') && $('#cfgApiKey').value.trim()) || '';
+    const model = ($('#cfgModel') && $('#cfgModel').value.trim()) || '';
+    saveConfig({ provider, apiKey, model });
+    setStatus('#apiTestStatus', '✓ Configuración guardada en tu navegador.', 'ok');
+    setTimeout(() => {
+      closeConfigModal();
+      setStatus('#startStatus', '');
+    }, 600);
+  });
+}
+
+/* ==========================================================================
+   SISTEMA DE «MIS PLANTILLAS» CON LOCALSTORAGE
+   ========================================================================== */
+const STORAGE_KEY_TEMPLATES = 'prompta_templates_v1';
+
+const DEFAULT_TEMPLATES = [
+  {
+    id: 'tpl_tienda_ropa',
+    name: 'Tienda de Ropa',
+    context: '• Negocio: Tienda de moda urbana y ropa casual juvenil.\n• Público: Jóvenes de 18 a 30 años que buscan vestir con estilo.\n• Canales de venta: Instagram y WhatsApp, envíos a todo el país.',
+    tone: 'Tono juvenil, cercano y persuasivo. Escribe para jóvenes interesados en moda urbana. Mantén el mismo registro de principio a fin.',
+    role: 'Actúa como copywriter especializado en moda urbana.'
+  },
+  {
+    id: 'tpl_tesis',
+    name: 'Tesis',
+    context: '• Proyecto: Investigación académica universitaria.\n• Metodología: Análisis cualitativo y cuantitativo con fuentes académicas arbitradas.\n• Ámbito: Educación superior y rigurosidad científica.',
+    tone: 'Tono formal, analítico y académico. Redacción objetiva en tercera persona. Mantén el mismo registro de principio a fin.',
+    role: 'Actúa como docente e investigador académico.'
+  },
+  {
+    id: 'tpl_youtube',
+    name: 'YouTube',
+    context: '• Canal: Canal de YouTube sobre tecnología, herramientas digitales y productividad.\n• Audiencia: Creadores de contenido y entusiastas tecnológicos.\n• Formato: Guiones dinámicos con gancho inicial, desarrollo y llamada a la acción.',
+    tone: 'Tono dinámico, entusiasta y claro. Explicaciones directas y fáciles de seguir. Mantén el mismo registro de principio a fin.',
+    role: 'Actúa como guionista y creador de contenido para YouTube.'
+  }
+];
+
+function getTemplates() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_TEMPLATES);
+    if (!raw) {
+      localStorage.setItem(STORAGE_KEY_TEMPLATES, JSON.stringify(DEFAULT_TEMPLATES));
+      return DEFAULT_TEMPLATES.slice();
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_TEMPLATES.slice();
+  } catch (e) {
+    console.warn('LocalStorage no disponible:', e);
+    return DEFAULT_TEMPLATES.slice();
+  }
+}
+
+function saveTemplate(tpl) {
+  try {
+    const list = getTemplates();
+    const idx = list.findIndex(x => x.id === tpl.id || x.name.toLowerCase() === tpl.name.toLowerCase());
+    if (idx >= 0) {
+      list[idx] = Object.assign({}, list[idx], tpl);
+    } else {
+      list.push(tpl);
+    }
+    localStorage.setItem(STORAGE_KEY_TEMPLATES, JSON.stringify(list));
+    state.activeTemplate = tpl;
+    renderTemplateSelect(tpl.id);
+    return true;
+  } catch (e) {
+    console.warn('Error al guardar plantilla:', e);
+    return false;
+  }
+}
+
+function deleteTemplate(id) {
+  try {
+    let list = getTemplates();
+    list = list.filter(x => x.id !== id);
+    localStorage.setItem(STORAGE_KEY_TEMPLATES, JSON.stringify(list));
+    renderTemplateSelect();
+    return true;
+  } catch (e) {
+    console.warn('Error al eliminar plantilla:', e);
+    return false;
+  }
+}
+
+function renderTemplateSelect(selectedId = '') {
+  const sel = $('#templateSelect');
+  if (!sel) return;
+  const list = getTemplates();
+  sel.innerHTML = '<option value="">-- Cargar mi plantilla: [Tienda de Ropa / Tesis / YouTube] --</option>';
+  list.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.id;
+    const isDef = DEFAULT_TEMPLATES.some(d => d.id === t.id);
+    opt.textContent = t.name + (isDef ? ' (Sugerida)' : ' (Guardada)');
+    if (selectedId && t.id === selectedId) opt.selected = true;
+    else if (state.activeTemplate && state.activeTemplate.id === t.id) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  updateTemplateUI();
+}
+
+function updateTemplateUI() {
+  const banner = $('#templateBanner');
+  const bannerText = $('#templateBannerText');
+  const delBtn = $('#deleteTemplateBtn');
+  if (state.activeTemplate) {
+    if (banner) {
+      banner.classList.remove('hidden');
+      if (bannerText) bannerText.textContent = 'Plantilla activa: «' + state.activeTemplate.name + '». Pre-llenará los bloques de Contexto y Tono.';
+    }
+    if (delBtn) delBtn.classList.remove('hidden');
+  } else {
+    if (banner) banner.classList.add('hidden');
+    if (delBtn) delBtn.classList.add('hidden');
+  }
+}
+
+function applyTemplateToBlocks(blocks, tpl) {
+  if (!tpl || !Array.isArray(blocks)) return blocks;
+
+  // 1. Contexto
+  if (tpl.context) {
+    const tplLines = tpl.context.split('\n').map(l => l.trim()).filter(Boolean);
+    const ctxBlock = blocks.find(b => b.key === 'contexto');
+    if (ctxBlock) {
+      const combined = (ctxBlock.lines || []).slice();
+      tplLines.forEach(tl => {
+        const p = plain(tl);
+        if (!combined.some(el => plain(el).includes(p) || p.includes(plain(el)))) {
+          combined.push(tl);
+        }
+      });
+      ctxBlock.lines = combined;
+    } else {
+      blocks.push({
+        key: 'contexto',
+        label: BLOCK_LABELS.contexto,
+        lines: tplLines
+      });
+    }
+  }
+
+  // 2. Tono y estilo
+  if (tpl.tone) {
+    const toneBlock = blocks.find(b => b.key === 'tono');
+    if (toneBlock) {
+      toneBlock.lines = [tpl.tone.trim()];
+    } else {
+      blocks.push({
+        key: 'tono',
+        label: BLOCK_LABELS.tono,
+        lines: [tpl.tone.trim()]
+      });
+    }
+  }
+
+  // 3. Rol (opcional de plantilla)
+  if (tpl.role) {
+    const roleBlock = blocks.find(b => b.key === 'rol');
+    if (roleBlock) {
+      const curRole = (roleBlock.lines && roleBlock.lines[0]) || '';
+      if (!curRole || /especialista|consultor de gestión y oficina|consultor de gestión empresarial/i.test(curRole)) {
+        roleBlock.lines = [tpl.role.trim()];
+      }
+    } else {
+      blocks.unshift({
+        key: 'rol',
+        label: BLOCK_LABELS.rol,
+        lines: [tpl.role.trim()]
+      });
+    }
+  }
+
+  // Mantener orden canónico de 6 bloques
+  const ORDER = ['rol', 'tarea', 'contexto', 'tono', 'formato', 'restricciones'];
+  blocks.sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
+  return blocks;
+}
+
+function getVisibleBlockText(key) {
+  const blockWrap = document.querySelector('[data-key="' + key + '"]');
+  if (blockWrap) {
+    const ta = blockWrap.querySelector('.pblockbody');
+    if (ta && ta.value) return ta.value.trim();
+  }
+  const b = state.blocks.find(x => x.key === key);
+  return b ? blockBody(b) : '';
+}
+
+function onConfirmSaveTemplate() {
+  const nameInput = $('#templateNameInput');
+  const name = nameInput ? nameInput.value.trim() : '';
+  if (!name) {
+    setStatus('#resultStatus', 'Escribe un nombre para identificar tu plantilla.', 'error');
+    if (nameInput) nameInput.focus();
+    return;
+  }
+  const ctx = getVisibleBlockText('contexto');
+  const tone = getVisibleBlockText('tono');
+  const role = getVisibleBlockText('rol');
+
+  if (!ctx && !tone) {
+    setStatus('#resultStatus', 'El prompt actual no tiene Contexto ni Tono para guardar.', 'error');
+    return;
+  }
+
+  const newTpl = {
+    id: 'tpl_' + Date.now(),
+    name: name,
+    context: ctx,
+    tone: tone,
+    role: role,
+    updatedAt: Date.now()
+  };
+
+  saveTemplate(newTpl);
+  state.activeTemplate = newTpl;
+  if ($('#saveTemplatePanel')) $('#saveTemplatePanel').classList.add('hidden');
+  if (nameInput) nameInput.value = '';
+  setStatus('#resultStatus', 'Plantilla «' + name + '» guardada en LocalStorage. Lista para reusar en cualquier momento.', 'ok');
+}
+
+// Inicializar eventos de plantillas
+const selTpl = $('#templateSelect');
+if (selTpl) {
+  selTpl.addEventListener('change', e => {
+    const id = e.target.value;
+    if (!id) {
+      state.activeTemplate = null;
+      updateTemplateUI();
+      return;
+    }
+    const list = getTemplates();
+    const tpl = list.find(x => x.id === id);
+    if (tpl) {
+      state.activeTemplate = tpl;
+      updateTemplateUI();
+      setStatus('#startStatus', 'Plantilla «' + tpl.name + '» cargada. Se pre-llenarán Contexto y Tono automáticamente.', 'ok');
+    }
+  });
+}
+
+const clearTplBtn = $('#clearTemplateBtn');
+if (clearTplBtn) {
+  clearTplBtn.addEventListener('click', () => {
+    state.activeTemplate = null;
+    const sel = $('#templateSelect');
+    if (sel) sel.value = '';
+    updateTemplateUI();
+    setStatus('#startStatus', 'Plantilla desactivada.', '');
+  });
+}
+
+const delTplBtn = $('#deleteTemplateBtn');
+if (delTplBtn) {
+  delTplBtn.addEventListener('click', () => {
+    if (!state.activeTemplate) return;
+    const name = state.activeTemplate.name;
+    if (confirm('¿Eliminar la plantilla «' + name + '» de tu navegador?')) {
+      deleteTemplate(state.activeTemplate.id);
+      state.activeTemplate = null;
+      const sel = $('#templateSelect');
+      if (sel) sel.value = '';
+      updateTemplateUI();
+      setStatus('#startStatus', 'Plantilla «' + name + '» eliminada de LocalStorage.', 'ok');
+    }
+  });
+}
+
+const saveTplBtn = $('#saveTemplateBtn');
+if (saveTplBtn) {
+  saveTplBtn.addEventListener('click', () => {
+    const panel = $('#saveTemplatePanel');
+    if (!panel) return;
+    panel.classList.toggle('hidden');
+    if (!panel.classList.contains('hidden')) {
+      const inp = $('#templateNameInput');
+      if (inp) {
+        if (!inp.value.trim()) {
+          const dom = (state.analysis && state.analysis.domain) || '';
+          inp.placeholder = dom ? 'Ej: ' + capFirst(dom) : 'Ej: Tienda de Ropa, Tesis, YouTube...';
+        }
+        inp.focus();
+      }
+    }
+  });
+}
+
+const cancelSaveTplBtn = $('#cancelSaveTemplateBtn');
+if (cancelSaveTplBtn) {
+  cancelSaveTplBtn.addEventListener('click', () => {
+    const panel = $('#saveTemplatePanel');
+    if (panel) panel.classList.add('hidden');
+  });
+}
+
+const confirmSaveTplBtn = $('#confirmSaveTemplateBtn');
+if (confirmSaveTplBtn) {
+  confirmSaveTplBtn.addEventListener('click', onConfirmSaveTemplate);
+}
+
+// Cargar plantillas al iniciar
+renderTemplateSelect();
+
+// Modal de Extensión
+const openExtBtn = $('#openExtModalBtn');
+const closeExtBtn = $('#closeExtModalBtn');
+const extModal = $('#extensionModal');
+if (openExtBtn && extModal) {
+  openExtBtn.addEventListener('click', () => extModal.classList.remove('hidden'));
+}
+if (closeExtBtn && extModal) {
+  closeExtBtn.addEventListener('click', () => extModal.classList.add('hidden'));
+}
+if (extModal) {
+  extModal.addEventListener('click', (e) => {
+    if (e.target === extModal) extModal.classList.add('hidden');
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !extModal.classList.contains('hidden')) {
+      extModal.classList.add('hidden');
+    }
+  });
+}
+
+// Inicializar el badge del estado de la API
+updateApiBadge();
+
+/* ---------- Navegación del sitio y páginas legales ---------- */
+const DOC_TITLES={privacidad:'Política de privacidad — Prompta',terminos:'Términos de uso — Prompta',contacto:'Contacto — Prompta'};
+const DOC_IDS=Object.keys(DOC_TITLES);
+const BASE_TITLE=document.title;
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent=String(new Date().getFullYear());
+function route(){
+  const raw=decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  const isDoc=DOC_IDS.includes(raw);
+  $('#site').classList.toggle('hidden',isDoc);
+  $('#docview').classList.toggle('hidden',!isDoc);
+  DOC_IDS.forEach(id=>$('#doc-'+id).classList.toggle('hidden',raw!==id));
+  document.body.dataset.doc=isDoc?'on':'off';
+  if(isDoc){
+    document.title=DOC_TITLES[raw];
+    const h=$('#doc-'+raw+' .doctitle');
+    window.scrollTo({top:0,behavior:'auto'});
+    if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+  }else{
+    document.title=BASE_TITLE;
+    if(raw){
+      const el=document.getElementById(raw);
+      if(el&&!el.classList.contains('hidden')&&!el.closest('.hidden'))el.scrollIntoView({behavior:'auto',block:'start'});
+    }
+  }
+}
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>

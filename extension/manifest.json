@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Prompta — Copiloto de Prompts para ChatGPT, Claude y Gemini",
+  "short_name": "Prompta",
+  "version": "2.1.0",
+  "description": "Estructura tus ideas en prompts profesionales de 6 bloques e inyéctalos con 1 clic en ChatGPT, Claude, Gemini y DeepSeek.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Abrir Prompta (Alt+P)"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "open_side_panel": {
+      "suggested_key": {
+        "default": "Alt+P",
+        "mac": "Alt+P"
+      },
+      "description": "Abrir panel lateral de Prompta"
+    }
+  }
+}
